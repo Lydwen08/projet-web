@@ -1,1 +1,168 @@
 /* La feuille de style unique de tout le site. */
+/* Importation d'une police arrondie et ludique depuis Google Fonts */
+@import url('https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600;700&display=swap');
+
+/* Réinitialisation des marges par défaut du navigateur */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+/* Style général de la page : fond ciel doux et police enfantine */
+body {
+    font-family: 'Fredoka', sans-serif;
+    background: linear-gradient(180deg, #a8e6cf 0%, #dcedc1 100%);
+    min-height: 100vh;
+    color: #3b2f2f;
+    padding: 20px;
+}
+
+/* --- EN-TÊTE (Logo, Titre, Menu) --- */
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 50px;
+}
+
+/* Cadre du logo en haut à gauche */
+.logo-container {
+    background-color: #ffffff;
+    border: 4px solid #ff8b94;
+    border-radius: 20px;
+    padding: 10px 15px;
+    box-shadow: 0 5px 0 #ff8b94;
+}
+
+#logo {
+    width: 80px;
+    height: auto;
+    display: block;
+}
+
+/* Titre principal encadré au centre */
+h1 {
+    background-color: #ffd3b6;
+    border: 4px solid #ffaaa5;
+    border-radius: 25px;
+    padding: 15px 60px;
+    font-size: 2.5rem;
+    color: #d94e4e;
+    text-align: center;
+    box-shadow: 0 6px 0 #ffaaa5;
+}
+
+/* Conteneur du menu en haut à droite */
+.menu-container {
+    position: relative;
+}
+
+/* Bouton "Menu" */
+#menu-btn {
+    background-color: #ffaaa5;
+    color: #ffffff;
+    font-family: 'Fredoka', sans-serif;
+    font-size: 1.3rem;
+    font-weight: 700;
+    border: 4px solid #ff8b94;
+    border-radius: 18px;
+    padding: 12px 25px;
+    cursor: pointer;
+    box-shadow: 0 5px 0 #ff8b94;
+    transition: transform 0.1s;
+}
+
+#menu-btn:active {
+    transform: translateY(4px);
+    box-shadow: 0 1px 0 #ff8b94;
+}
+
+/* Liste déroulante jaune (style post-it de la maquette) */
+#menu-list {
+    position: absolute;
+    top: 65px;
+    right: 0;
+    background-color: #fff275;
+    border: 4px solid #f7b731;
+    border-radius: 15px;
+    list-style: none;
+    width: 150px;
+    padding: 10px;
+    box-shadow: 0 6px 0 #f7b731;
+    z-index: 10;
+}
+
+#menu-list li {
+    margin: 8px 0;
+    text-align: center;
+}
+
+#menu-list a {
+    text-decoration: none;
+    color: #3b2f2f;
+    font-weight: 600;
+    font-size: 1.1rem;
+    display: block;
+    padding: 5px;
+    border-radius: 10px;
+}
+
+#menu-list a:hover {
+    background-color: #ffeaa7;
+}
+
+/* Classe utilitaire pour cacher le menu par défaut */
+.cache {
+    display: none;
+}
+
+/* --- ZONE PRINCIPALE (Bouton vert + Cheval animé) --- */
+.zone-cheval {
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    gap: 30px;
+    margin-top: 20px;
+}
+
+/* Bouton vert "Changer la robe du cheval" */
+#btn-robe {
+    background-color: #7bed9f;
+    color: #1e3799;
+    font-family: 'Fredoka', sans-serif;
+    font-size: 1.2rem;
+    font-weight: 700;
+    border: 4px solid #2ed573;
+    border-radius: 20px;
+    padding: 18px 22px;
+    max-width: 180px;
+    cursor: pointer;
+    box-shadow: 0 6px 0 #2ed573;
+    transition: transform 0.1s;
+}
+
+#btn-robe:active {
+    transform: translateY(4px);
+    box-shadow: 0 2px 0 #2ed573;
+}
+
+/* Grand cadre central pour le cheval animé */
+.cadre-animation {
+    background-color: #ffffff;
+    border: 5px solid #70a1ff;
+    border-radius: 30px;
+    width: 600px;
+    height: 380px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    box-shadow: 0 8px 0 #70a1ff;
+    overflow: hidden;
+}
+
+#cheval-anime {
+    max-width: 90%;
+    max-height: 90%;
+    object-fit: contain;
+}
