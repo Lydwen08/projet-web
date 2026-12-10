@@ -616,3 +616,276 @@ h1 {
         grid-template-columns: 1fr;
     }
 }
+/* Page 3 : liste des lieux & illumination du lieu actif */
+.consigne-liste-lieux {
+    margin-top: 0;
+    margin-bottom: 14px;
+    font-size: 0.92rem;
+    color: #57606f;
+}
+
+.liste-lieux-interactifs {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.carte-lieu-item {
+    display: block;
+    text-decoration: none;
+    color: #2f3542;
+    background-color: #ffffff;
+    border: 2px solid #dfe6e9;
+    border-radius: 12px;
+    padding: 10px 14px;
+    transition: transform 0.15s ease, box-shadow 0.2s ease, border-color 0.2s ease, background-color 0.2s ease;
+}
+
+.carte-lieu-item:hover {
+    transform: translateX(3px);
+    border-color: #ffa502;
+    background-color: #fffdf5;
+}
+
+.titre-lieu-item {
+    display: block;
+    font-weight: 700;
+    font-size: 1rem;
+    margin-bottom: 3px;
+}
+
+.texte-lieu-item {
+    display: block;
+    font-size: 0.9rem;
+    line-height: 1.45;
+    color: #4b5563;
+}
+
+/* État illuminé quand le lieu est sélectionné via ?lieu=... */
+.item-lieu.actif .carte-lieu-item {
+    background-color: #fff9db;
+    border-color: #ff9f1a;
+    box-shadow: 0 0 0 3px rgba(255, 190, 11, 0.35), 0 4px 14px rgba(255, 159, 26, 0.35);
+    transform: translateX(4px);
+}
+
+.item-lieu.actif .titre-lieu-item {
+    color: #b35c00;
+}
+
+.item-lieu.actif .titre-lieu-item::after {
+    content: "  • (rappuyer pour revenir à la carte)";
+    font-size: 0.78rem;
+    font-weight: 600;
+    color: #d35400;
+}
+
+/* Relooking Page 3 : cartes aérées, chevaux magiques & événement spécial */
+.liste-chevaux-magiques {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.carte-cheval-magique {
+    background-color: #ffffff;
+    border: 2px solid #e2e8f0;
+    border-left: 5px solid #6c5ce7;
+    border-radius: 12px;
+    padding: 12px 14px;
+    box-shadow: 0 2px 8px rgba(15, 23, 42, 0.05);
+}
+
+.carte-cheval-magique:nth-child(1) {
+    border-left-color: #f59e0b;
+}
+
+.carte-cheval-magique:nth-child(2) {
+    border-left-color: #8b5cf6;
+}
+
+.carte-cheval-magique:nth-child(3) {
+    border-left-color: #06b6d4;
+}
+
+.nom-cheval-magique {
+    font-weight: 800;
+    font-size: 1rem;
+    color: #1e293b;
+    margin-bottom: 6px;
+}
+
+.allure-cheval-magique,
+.talisman-cheval-magique {
+    margin: 4px 0 0;
+    font-size: 0.88rem;
+    line-height: 1.45;
+    color: #475569;
+}
+
+.bloc-evenement-special .cadre-contenu {
+    background: linear-gradient(135deg, #fff5f5 0%, #fff0f6 100%);
+    border: 2px solid #fda4af;
+    border-radius: 14px;
+}
+
+.chrono-pression {
+    display: inline-block;
+    background-color: #ffe4e6;
+    border: 1px solid #fb7185;
+    border-radius: 8px;
+    padding: 6px 10px;
+    font-weight: 700;
+    color: #be123c;
+    margin: 10px 0 14px;
+    font-size: 0.9rem;
+}
+
+.bandeau-credit .cadre-contenu {
+    text-align: center;
+    background-color: #f8fafc;
+    border-style: dashed;
+}
+/* Page 3 : version épurée, nette et lisible */
+.grille-page3 {
+    max-width: 1080px;
+    margin: 28px auto;
+    padding: 0 18px 40px;
+    gap: 22px;
+}
+
+.grille-page3 .carte-bloc {
+    background: #ffffff;
+    border: 1px solid #d8dee9;
+    border-radius: 14px;
+    padding: 18px;
+    box-shadow: 0 4px 14px rgba(15, 23, 42, 0.04);
+}
+
+.grille-page3 h2 {
+    margin: 0;
+    font-size: 1.15rem;
+    color: #1e293b;
+}
+
+.grille-page3 .cadre-contenu {
+    background: transparent;
+    border: none;
+    padding: 0;
+    margin-top: 12px;
+}
+
+/* Liste des lieux à gauche */
+.consigne-liste-lieux {
+    font-size: 0.86rem;
+    color: #64748b;
+    margin: 0 0 12px;
+}
+
+.liste-lieux-interactifs {
+    gap: 8px;
+}
+
+.carte-lieu-item {
+    border: 1px solid #e2e8f0;
+    border-radius: 10px;
+    padding: 10px 12px;
+    background: #f8fafc;
+}
+
+.carte-lieu-item:hover {
+    background: #ffffff;
+    border-color: #94a3b8;
+    transform: none;
+}
+
+.titre-lieu-item {
+    font-size: 0.96rem;
+    color: #0f172a;
+}
+
+.texte-lieu-item {
+    font-size: 0.85rem;
+    color: #475569;
+}
+
+/* Illumination claire quand on clique sur un lieu */
+.item-lieu.actif .carte-lieu-item {
+    background: #fffbeb;
+    border: 2px solid #f59e0b;
+    box-shadow: 0 0 0 4px rgba(245, 158, 11, 0.18);
+    transform: none;
+}
+
+.item-lieu.actif .titre-lieu-item {
+    color: #92400e;
+}
+
+.item-lieu.actif .titre-lieu-item::after {
+    content: "  (cliquer pour revenir à la carte)";
+    font-size: 0.76rem;
+    font-weight: 600;
+    color: #b45309;
+}
+
+/* 3 chevaux magiques : clean et aéré */
+.liste-chevaux-magiques {
+    gap: 10px;
+}
+
+.carte-cheval-magique {
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 10px;
+    padding: 11px 13px;
+    box-shadow: none;
+}
+
+.carte-cheval-magique:nth-child(n) {
+    border-left: 1px solid #e2e8f0;
+}
+
+.nom-cheval-magique {
+    font-size: 0.96rem;
+    color: #0f172a;
+    margin-bottom: 4px;
+}
+
+.allure-cheval-magique,
+.talisman-cheval-magique {
+    font-size: 0.85rem;
+    color: #334155;
+    margin: 3px 0 0;
+}
+
+/* Événement spécial */
+.bloc-evenement-special .cadre-contenu {
+    background: #fff5f5;
+    border: 1px solid #fecdd3;
+    border-radius: 10px;
+    padding: 12px;
+}
+
+.chrono-pression {
+    background: #ffffff;
+    border: 1px solid #fda4af;
+    color: #9f1239;
+    font-size: 0.85rem;
+}
+
+/* Crédit en bas */
+.bandeau-credit .cadre-contenu {
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 10px;
+    padding: 12px 16px;
+    text-align: left;
+    font-size: 0.88rem;
+    color: #475569;
+}

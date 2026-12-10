@@ -30,10 +30,10 @@
 
     <main class="grille-page3">
 
-        <!-- COLONNE GAUCHE : Explication des endroits de la carte + retour carte -->
+        <!-- COLONNE GAUCHE : Liste des lieux de la carte + retour carte -->
         <section class="carte-bloc bloc-explication-lieu">
             <div class="entete-bloc-carte">
-                <h2 id="nom-lieu">Explication des endroits de la carte</h2>
+                <h2>Explication des endroits de la carte</h2>
                 <a href="index2.html" class="lien-retour-carte" title="Ramène sur la carte">
                     <span>&#8592;</span>
                     <span>Ramène sur la carte</span>
@@ -41,27 +41,53 @@
             </div>
 
             <div class="cadre-contenu">
-                <p id="description-lieu" class="description-lieu">
-                    Clique sur un point de la carte (page 2) ou choisis un lieu ci-dessous pour voir sa description détaillée.
+                <p class="consigne-liste-lieux">
+                    Clique sur un lieu pour l'illuminer — rappuie sur le lieu actif pour revenir à la carte.
                 </p>
 
-                <ul id="liste-points-lieu" class="liste-points-carte">
-                    <li><strong>Boutique :</strong> équipements, accessoires et préparatifs pour ton cheval.</li>
-                    <li><strong>Reproduction :</strong> élevage et découverte de nouvelles robes.</li>
-                    <li><strong>Zone d'entrainements :</strong> exercices d'agilité, barils, saut et slalom.</li>
-                    <li><strong>Sorcière :</strong> zone mystérieuse et secrets cachés de l'île.</li>
-                    <li><strong>Mine :</strong> roches, grottes et minerais rares à récupérer.</li>
-                    <li><strong>Course :</strong> piste pour tester la vitesse et l'endurance.</li>
-                </ul>
+                <ul class="liste-lieux-interactifs" id="liste-lieux-carte">
+                    <li class="item-lieu" data-lieu="boutique">
+                        <a href="index3.html?lieu=boutique" class="carte-lieu-item">
+                            <span class="titre-lieu-item">Boutique</span>
+                            <span class="texte-lieu-item">Acheter de l'équipement, des accessoires et préparer ton cheval avant de partir explorer.</span>
+                        </a>
+                    </li>
 
-                <div class="selecteur-lieux">
-                    <a href="index3.html?lieu=boutique" class="btn-lieu-rapide">Boutique</a>
-                    <a href="index3.html?lieu=reproduction" class="btn-lieu-rapide">Reproduction</a>
-                    <a href="index3.html?lieu=entrainements" class="btn-lieu-rapide">Entraînements</a>
-                    <a href="index3.html?lieu=sorciere" class="btn-lieu-rapide">Sorcière</a>
-                    <a href="index3.html?lieu=mine" class="btn-lieu-rapide">Mine</a>
-                    <a href="index3.html?lieu=course" class="btn-lieu-rapide">Course</a>
-                </div>
+                    <li class="item-lieu" data-lieu="reproduction">
+                        <a href="index3.html?lieu=reproduction" class="carte-lieu-item">
+                            <span class="titre-lieu-item">Reproduction</span>
+                            <span class="texte-lieu-item">Élever des chevaux, faire évoluer ton écurie et découvrir de nouvelles robes.</span>
+                        </a>
+                    </li>
+
+                    <li class="item-lieu" data-lieu="entrainements">
+                        <a href="index3.html?lieu=entrainements" class="carte-lieu-item">
+                            <span class="titre-lieu-item">Zone d'entrainements</span>
+                            <span class="texte-lieu-item">Travailler le saut d'obstacles, les barils, le rond de longe et le slalom pour progresser.</span>
+                        </a>
+                    </li>
+
+                    <li class="item-lieu" data-lieu="sorciere">
+                        <a href="index3.html?lieu=sorciere" class="carte-lieu-item">
+                            <span class="titre-lieu-item">Sorcière</span>
+                            <span class="texte-lieu-item">Explorer un endroit mystérieux de l'île lié aux secrets et ambiances particulières.</span>
+                        </a>
+                    </li>
+
+                    <li class="item-lieu" data-lieu="mine">
+                        <a href="index3.html?lieu=mine" class="carte-lieu-item">
+                            <span class="titre-lieu-item">Mine</span>
+                            <span class="texte-lieu-item">Fouiller les zones rocheuses pour récolter des minerais et des ressources utiles.</span>
+                        </a>
+                    </li>
+
+                    <li class="item-lieu" data-lieu="course">
+                        <a href="index3.html?lieu=course" class="carte-lieu-item">
+                            <span class="titre-lieu-item">Course</span>
+                            <span class="texte-lieu-item">Tester la vitesse, l'endurance et la maîtrise des virages de ton cheval sur piste.</span>
+                        </a>
+                    </li>
+                </ul>
             </div>
         </section>
 
@@ -71,10 +97,24 @@
             <section class="carte-bloc bloc-chevaux-magiques">
                 <h2>Chevaux magiques</h2>
                 <div class="cadre-contenu">
-                    <ul class="liste-entrainements">
-                        <li><strong>Cheval Céleste / Étoilé :</strong> crinière lumineuse et allure féerique.</li>
-                        <li><strong>Cheval des Brumes :</strong> associé aux zones mystérieuses et aux secrets de l'île.</li>
-                        <li><strong>Cheval de Magma / Cristaux :</strong> apparences rares liées aux zones extrêmes et à la mine.</li>
+                    <ul class="liste-chevaux-magiques">
+                        <li class="carte-cheval-magique">
+                            <div class="nom-cheval-magique">Astre d'Or (Cheval Céleste)</div>
+                            <p class="allure-cheval-magique"><strong>Allure :</strong> robe dorée lumineuse, crinière et queue brillantes avec de légers reflets stellaires.</p>
+                            <p class="talisman-cheval-magique"><strong>Obtention (Talismans) :</strong> se débloque en réunissant les <strong>Talismans Solaires / Célestes</strong> dispersés sur l'île.</p>
+                        </li>
+
+                        <li class="carte-cheval-magique">
+                            <div class="nom-cheval-magique">Sylve-Brume (Cheval Mystique)</div>
+                            <p class="allure-cheval-magique"><strong>Allure :</strong> teintes sombres et bleutées ou mauves, silhouette élégante et mystérieuse entourée d'une ambiance féerique.</p>
+                            <p class="talisman-cheval-magique"><strong>Obtention (Talismans) :</strong> s'obtient en trouvant les <strong>Talismans Mystiques / de la Sorcière</strong> cachés dans les zones secrètes.</p>
+                        </li>
+
+                        <li class="carte-cheval-magique">
+                            <div class="nom-cheval-magique">Cristal-Rocher (Cheval des Cavernes)</div>
+                            <p class="allure-cheval-magique"><strong>Allure :</strong> robe minérale aux éclats cristallins et aux contrastes marqués, évoquant les profondeurs de la vallée.</p>
+                            <p class="talisman-cheval-magique"><strong>Obtention (Talismans) :</strong> se récupère grâce aux <strong>Talismans de Pierre / Cristaux</strong> liés à l'exploration et à la mine.</p>
+                        </li>
                     </ul>
                 </div>
             </section>
@@ -86,28 +126,4 @@
                         <strong>Attention :</strong> l'événement spécial de l'île n'est disponible que pour une durée limitée ! Ne rate pas ta chance de débloquer les récompenses exclusives avant la fin du temps imparti.
                     </p>
                     <p class="chrono-pression" id="chrono-event">
-                        Temps restant avant la fin : <span id="compteur-event">04:59</span> — Agis vite !
-                    </p>
-                    <div class="zone-lien-bas">
-                        <a href="index2.html" class="btn-lien btn-urgence">Rejoindre l'événement sur la carte</a>
-                    </div>
-                </div>
-            </section>
-
-        </div>
-
-        <!-- BANDE BAS : Crédit -->
-        <section class="carte-bloc bandeau-credit">
-            <h2>Crédit</h2>
-            <div class="cadre-contenu">
-                <p>
-                    Site fan non officiel dédié à <strong>Horse Valley</strong> sur Roblox — Carte issue d'une capture de jeu, animations SVG/CSS et pages réalisées pour le projet.
-                </p>
-            </div>
-        </section>
-
-    </main>
-
-    <script src="script.js"></script>
-</body>
-</html>
+                        Temps restant avant la fin : <span id="compt
