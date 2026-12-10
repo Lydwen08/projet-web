@@ -4,22 +4,19 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Horse Valley - Accueil</title>
-    <!-- Lien vers la feuille de style CSS -->
+    <!-- Feuille de style principale -->
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
-    <!-- En-tête de la page : Logo, Titre et Menu -->
+    <!-- En-tête : logo à gauche, titre au centre, menu à droite -->
     <header>
-        <!-- Logo en haut à gauche depuis le dossier img -->
         <div class="logo-container">
             <img src="img/logo.png" alt="Logo Horse Valley" id="logo">
         </div>
 
-        <!-- Titre principal au centre -->
         <h1>Horse Valley</h1>
 
-        <!-- Menu déroulant en haut à droite -->
         <nav class="menu-container">
             <button id="menu-btn" type="button">Menu</button>
             <ul id="menu-list" class="cache">
@@ -30,21 +27,104 @@
         </nav>
     </header>
 
-    <!-- Contenu principal de la page -->
+    <!-- Zone centrale : bouton de robe à gauche et cheval en SVG à droite -->
     <main>
         <section class="zone-cheval">
-            <!-- Bouton vert à gauche pour changer la couleur (robe) du cheval -->
             <button id="btn-robe" type="button">Changer la robe du cheval</button>
 
-            <!-- Cadre central pour afficher le cheval animé -->
             <div class="cadre-animation">
-                <img src="img/cheval-brun.gif" alt="Cheval animé de Horse Valley" id="cheval-anime">
+                <svg id="cheval-svg" viewBox="0 0 400 250" width="520" height="320" role="img" aria-label="Cheval low-poly Horse Valley">
+                    <defs>
+                        <!-- Dégradé de robe du haut vers le bas -->
+                        <linearGradient id="degrade-robe" x1="0%" y1="0%" x2="0%" y2="100%">
+                            <stop offset="0%" stop-color="#ffd426" id="stop-robe-haut" />
+                            <stop offset="65%" stop-color="#f39c12" id="stop-robe-milieu" />
+                            <stop offset="100%" stop-color="#6e3b14" id="stop-robe-bas" />
+                        </linearGradient>
+
+                        <!-- Dégradé des facettes latérales -->
+                        <linearGradient id="degrade-facette" x1="0%" y1="0%" x2="100%" y2="100%">
+                            <stop offset="0%" stop-color="#ffe055" id="stop-facette-haut" />
+                            <stop offset="100%" stop-color="#d67e08" id="stop-facette-bas" />
+                        </linearGradient>
+                    </defs>
+
+                    <!-- Sol vert et ombre sous le cheval -->
+                    <rect x="0" y="196" width="400" height="54" fill="#3be83b" />
+                    <ellipse cx="205" cy="204" rx="115" ry="7" fill="#25b825" opacity="0.65" />
+
+                    <!-- Groupe principal animé -->
+                    <g id="cheval-corps-complet">
+                        <!-- Queue -->
+                        <g id="cheval-queue-groupe">
+                            <polygon points="296,104 316,112 324,142 302,132" fill="#4a2511" class="partie-crin" />
+                            <polygon points="302,132 324,142 332,174 316,162" fill="#3a1c0c" class="partie-crin-fonce" />
+                            <polygon points="316,162 332,174 334,192 321,178" fill="#4a2511" class="partie-crin" />
+                        </g>
+
+                        <!-- Jambes arrière -->
+                        <g id="jambe-arriere-gauche">
+                            <polygon points="262,132 284,132 288,166 272,168" fill="url(#degrade-robe)" class="partie-robe" />
+                            <polygon points="272,168 288,166 296,192 276,194" fill="#5a3216" class="partie-bas-jambe" />
+                            <polygon points="276,194 296,192 294,201 274,201" fill="#4a2e1b" class="partie-sabot" />
+                        </g>
+
+                        <g id="jambe-arriere-droite">
+                            <polygon points="274,132 295,130 302,166 286,168" fill="url(#degrade-robe)" class="partie-robe" />
+                            <polygon points="286,168 302,166 314,190 293,195" fill="#5a3216" class="partie-bas-jambe" />
+                            <polygon points="293,195 314,190 311,199 290,201" fill="#4a2e1b" class="partie-sabot" />
+                        </g>
+
+                        <!-- Jambes avant -->
+                        <g id="jambe-avant-droite">
+                            <polygon points="122,126 142,126 138,164 120,164" fill="url(#degrade-robe)" class="partie-robe" />
+                            <polygon points="120,164 138,164 128,194 110,192" fill="#5a3216" class="partie-bas-jambe" />
+                            <polygon points="110,192 128,194 124,202 105,200" fill="#4a2e1b" class="partie-sabot" />
+                        </g>
+
+                        <g id="jambe-avant-gauche">
+                            <polygon points="108,126 128,126 124,166 106,166" fill="url(#degrade-robe)" class="partie-robe" />
+                            <polygon points="106,166 124,166 112,197 94,195" fill="#4a2511" class="partie-bas-jambe" />
+                            <polygon points="94,195 112,197 107,205 88,203" fill="#3a1c0c" class="partie-sabot" />
+                        </g>
+
+                        <!-- Corps polygonal -->
+                        <g id="cheval-corps">
+                            <polygon points="215,96 296,104 302,134 250,144 215,134" fill="url(#degrade-facette)" class="partie-robe" />
+                            <polygon points="250,110 296,104 282,138 250,144" fill="url(#degrade-robe)" class="partie-robe" />
+                            <polygon points="154,98 215,96 215,134 154,136" fill="#ffd93b" class="partie-robe-claire" />
+                            <polygon points="154,136 215,134 250,144 154,146" fill="url(#degrade-robe)" class="partie-robe" />
+                            <polygon points="106,104 154,98 154,136 108,136" fill="url(#degrade-facette)" class="partie-robe" />
+                            <polygon points="108,136 154,136 154,146 124,142" fill="url(#degrade-robe)" class="partie-robe" />
+                        </g>
+
+                        <!-- Cou, crinière et tête polygonale -->
+                        <g id="tete-cheval">
+                            <polygon points="88,68 124,62 154,98 106,104" fill="url(#degrade-facette)" class="partie-robe" />
+                            <polygon points="106,104 154,98 128,128 108,126" fill="url(#degrade-robe)" class="partie-robe" />
+
+                            <polygon points="78,46 96,42 104,54 84,60" fill="#4a2511" class="partie-crin" />
+                            <polygon points="84,60 104,54 114,68 94,74" fill="#3a1c0c" class="partie-crin-fonce" />
+                            <polygon points="94,74 114,68 124,84 104,88" fill="#4a2511" class="partie-crin" />
+                            <polygon points="104,88 124,84 134,98 114,102" fill="#3a1c0c" class="partie-crin-fonce" />
+
+                            <polygon points="56,28 66,46 54,50" fill="#ffe055" class="partie-robe-claire" />
+
+                            <polygon points="48,46 88,44 96,68 42,68" fill="#ffd93b" class="partie-robe-claire" />
+                            <polygon points="42,68 96,68 88,88 34,82" fill="url(#degrade-facette)" class="partie-robe" />
+                            <polygon points="22,74 42,68 38,88 20,86" fill="#4a2511" class="partie-crin" />
+
+                            <polygon points="48,54 55,54 55,60 48,60" fill="#2b170c" />
+                            <rect x="50" y="55" width="2" height="2" fill="#ffffff" />
+                        </g>
+                    </g>
+                </svg>
             </div>
         </section>
     </main>
 
-    <!-- Lien vers le fichier JavaScript (placé à la fin pour que le HTML charge d'abord) -->
+    <!-- Script chargé à la fin de la page -->
     <script src="script.js"></script>
 </body>
 </html>
-
+0
