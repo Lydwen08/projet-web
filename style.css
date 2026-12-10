@@ -447,7 +447,7 @@ h1 {
 .carte-interactive-wrap {
     position: relative;
     width: 100%;
-    max-width: 520px;
+    max-width: 460px;
     margin: 0 auto 14px;
     border-radius: 16px;
     overflow: hidden;
@@ -462,68 +462,49 @@ h1 {
 
 .point-lieu {
     position: absolute;
-    transform: translate(-50%, -50%);
-    display: inline-flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 2px;
-    text-decoration: none;
-    z-index: 2;
-    transition: transform 0.15s ease;
-}
-
-.point-lieu:hover {
-    transform: translate(-50%, -50%) scale(1.12);
-}
-
-.pastille {
     width: 14px;
     height: 14px;
     border-radius: 50%;
     background-color: #ff4757;
     border: 2.5px solid #ffffff;
-    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.45);
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.5);
+    transform: translate(-50%, -50%);
+    z-index: 2;
+    transition: transform 0.15s ease, background-color 0.15s ease;
 }
 
-.etiquette-lieu {
-    background-color: rgba(255, 255, 255, 0.92);
-    color: #2f3542;
-    font-size: 0.72rem;
-    font-weight: 700;
-    padding: 1px 6px;
-    border-radius: 8px;
-    border: 1px solid #2f3542;
-    white-space: nowrap;
+.point-lieu:hover {
+    transform: translate(-50%, -50%) scale(1.25);
+    background-color: #ff6b81;
 }
 
-/* Position approximative des lieux sur la capture de la carte */
+/* Points légèrement descendus sur la capture de la carte */
 .point-boutique {
-    top: 47%;
-    left: 28%;
+    top: 52%;
+    left: 28.5%;
 }
 
 .point-reproduction {
-    top: 42%;
+    top: 46%;
     left: 38%;
 }
 
 .point-entrainements {
-    top: 42%;
-    left: 48%;
+    top: 43.5%;
+    left: 49.5%;
 }
 
 .point-sorciere {
-    top: 32%;
+    top: 36.5%;
     left: 61%;
 }
 
 .point-mine {
-    top: 45%;
-    left: 71%;
+    top: 47.5%;
+    left: 71.5%;
 }
 
 .point-course {
-    top: 67%;
+    top: 71%;
     left: 49%;
 }
-00
