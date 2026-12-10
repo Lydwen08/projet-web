@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Horse Valley - Races, Carte &amp; Astuces</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- En-tête : Logo, Titre de la page 2 et Menu -->
+    <header>
+        <div class="logo-container">
+            <a href="index.html">
+                <img src="img/logo.png" alt="Logo Horse Valley" id="logo">
+            </a>
+        </div>
+
+        <h1>Explorer Horse Valley</h1>
+
+        <nav class="menu-container">
+            <button id="menu-btn" type="button">Menu</button>
+            <ul id="menu-list" class="cache">
+                <li><a href="index.html">Page 1 (Accueil)</a></li>
+                <li><a href="page2.html">Page 2 (Carte &amp; Races)</a></li>
+                <li><a href="page3.html">Page 3 (Lieux)</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- Grille à 2 colonnes fidèle à la maquette -->
+    <main class="grille-page2">
+
+        <!-- COLONNE GAUCHE -->
+        <div class="colonne-gauche">
+
+            <!-- Bloc 1 : Liste des Chevaux (Tableau comparatif Jeu vs Réalité) -->
+            <section class="carte-bloc">
+                <h2>Liste des Chevaux</h2>
+                <div class="cadre-contenu">
+                    <table class="tableau-hv">
+                        <thead>
+                            <tr>
+                                <th>Race</th>
+                                <th>Dans le jeu</th>
+                                <th>Dans la vraie vie</th>
+                                <th>Aperçu</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><strong>Quarter Horse</strong></td>
+                                <td>Rapide en sprint et idéal pour les barils.</td>
+                                <td>Cheval musclé de ranch américain, très agile.</td>
+                                <td><a href="img/quarter-horse.png" target="_blank" class="lien-img">Voir image</a></td>
+                            </tr>
+                            <tr>
+                                <td><strong>Pur-sang Arabe</strong></td>
+                                <td>Endurance élevée et allure élégante.</td>
+                                <td>Race ancienne du désert, connue pour sa résistance.</td>
+                                <td><a href="img/arabe.png" target="_blank" class="lien-img">Voir image</a></td>
+                            </tr>
+                            <tr>
+                                <td><strong>Frison</strong></td>
+                                <td>Robe noire brillante et crinière longue.</td>
+                                <td>Cheval originaire des Pays-Bas, calme et majestueux.</td>
+                                <td><a href="img/frison.png" target="_blank" class="lien-img">Voir image</a></td>
+                            </tr>
+                            <tr>
+                                <td><strong>Mustang</strong></td>
+                                <td>Cheval sauvage rapide trouvé sur l'île.</td>
+                                <td>Cheval semi-sauvage d'Amérique du Nord, très robuste.</td>
+                                <td><a href="img/mustang.png" target="_blank" class="lien-img">Voir image</a></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- Bloc 2 : Carte interactive de l'île de Horse Valley -->
+            <section class="carte-bloc">
+                <h2>Carte de l'île de Horse Valley</h2>
+                <div class="cadre-contenu bloc-carte">
+                    <p class="sous-titre-carte">Carte interactive — clique sur un point coloré pour découvrir le lieu</p>
+
+                    <!-- Carte SVG de l'île avec points cliquables menant vers la page 3 -->
+                    <svg id="carte-ile-svg" viewBox="0 0 420 260" role="img" aria-label="Carte interactive de l'île de Horse Valley">
+                        <!-- Océan -->
+                        <rect x="0" y="0" width="420" height="260" rx="18" fill="#81ecec" />
+
+                        <!-- Contour de l'île -->
+                        <path d="M 85,55 Q 150,30 220,45 Q 300,35 340,85 Q 375,140 345,195 Q 290,235 210,220 Q 130,235 80,190 Q 45,120 85,55 Z"
+                              fill="#55efc4" stroke="#00b894" stroke-width="4" />
+
+                        <!-- Montagnes au nord -->
+                        <polygon points="175,65 195,42 215,65" fill="#b2bec3" stroke="#636e72" stroke-width="2" />
+                        <polygon points="198,68 218,45 238,68" fill="#dfe6e9" stroke="#636e72" stroke-width="2" />
+
+                        <!-- Sentiers pointillés reliant les lieux -->
+                        <path d="M 115,105 Q 160,85 190,95 T 285,80 Q 305,130 315,175 Q 245,170 215,155 Q 165,175 130,190"
+                              fill="none" stroke="#2d3436" stroke-width="2.5" stroke-dasharray="6,6" />
+
+                        <!-- Points colorés cliquables vers page3.html avec paramètre ?lieu=... -->
+                        <a href="page3.html?lieu=ranch" class="point-carte" aria-label="Aller au Ranch Principal">
+                            <circle cx="215" cy="155" r="10" fill="#ff7675" stroke="#ffffff" stroke-width="2.5" />
+                            <text x="215" y="139" text-anchor="middle" font-size="11" font-weight="bold" fill="#2d3436">Ranch</text>
+                        </a>
+
+                        <a href="page3.html?lieu=plage" class="point-carte" aria-label="Aller à la Plage Dorée">
+                            <circle cx="130" cy="190" r="10" fill="#ffeaa7" stroke="#2d3436" stroke-width="2" />
+                            <text x="130" y="212" text-anchor="middle" font-size="11" font-weight="bold" fill="#2d3436">Plage</text>
+                        </a>
+
+                        <a href="page3.html?lieu=foret" class="point-carte" aria-label="Aller à la Forêt Mystique">
+                            <circle cx="115" cy="105" r="10" fill="#a29bfe" stroke="#ffffff" stroke-width="2.5" />
+                            <text x="115" y="90" text-anchor="middle" font-size="11" font-weight="bold" fill="#2d3436">Forêt</text>
+                        </a>
+
+                        <a href="page3.html?lieu=mine" class="point-carte" aria-label="Aller à la Mine aux Cristaux">
+                            <circle cx="190" cy="95" r="10" fill="#0984e3" stroke="#ffffff" stroke-width="2.5" />
+                            <text x="190" y="80" text-anchor="middle" font-size="11" font-weight="bold" fill="#2d3436">Mine</text>
+                        </a>
+
+                        <a href="page3.html?lieu=volcan" class="point-carte" aria-label="Aller au Volcan">
+                            <circle cx="285" cy="80" r="10" fill="#d63031" stroke="#ffffff" stroke-width="2.5" />
+                            <text x="285" y="65" text-anchor="middle" font-size="11" font-weight="bold" fill="#2d3436">Volcan</text>
+                        </a>
+
+                        <a href="page3.html?lieu=prairie" class="point-carte" aria-label="Aller à la Prairie Sauvage">
+                            <circle cx="315" cy="175" r="10" fill="#00b894" stroke="#ffffff" stroke-width="2.5" />
+                            <text x="315" y="196" text-anchor="middle" font-size="11" font-weight="bold" fill="#2d3436">Prairie</text>
+                        </a>
+                    </svg>
+
+                    <!-- Lien vers une vidéo de la carte -->
+                    <div class="zone-lien-bas">
+                        <a href="https://www.youtube.com/results?search_query=Roblox+Horse+Valley+map+tour" target="_blank" class="btn-lien">
+                            Voir la vidéo de la carte
+                        </a>
+                    </div>
+                </div>
+            </section>
+
+        </div>
+
+        <!-- COLONNE DROITE -->
+        <div class="colonne-droite">
+
+            <!-- Bloc 3 : Les Activités à cheval (Liste des entraînements) -->
+            <section class="carte-bloc">
+                <h2>Les Activités à cheval</h2>
+                <div class="cadre-contenu">
+                    <ul class="liste-entrainements">
+                        <li>
+                            <strong>Hurdles (Saut d'obstacles) :</strong> améliore la détente du cheval en franchissant des barres colorées.
+                        </li>
+                        <li>
+                            <strong>Barrels (Course de barils) :</strong> slalom rapide autour de trois tonneaux pour gagner en vitesse et en maniabilité.
+                        </li>
+                        <li>
+                            <strong>Round Pens (Rond de longe) :</strong> entraînement de base en cercle pour renforcer la confiance et l'obéissance.
+                        </li>
+                        <li>
+                            <strong>Poles (Slalom de piquets) :</strong> parcours en zigzag serré entre des piquets alignés pour perfectionner l'agilité.
+                        </li>
+                    </ul>
+                </div>
+            </section>
+
+            <!-- Bloc 4 : Astuces & Secrets de jeu (Tableau des quêtes et minerais) -->
+            <section class="carte-bloc">
+                <h2>Astuces &amp; Secrets de jeu</h2>
+                <div class="cadre-contenu">
+                    <table class="tableau-hv">
+                        <thead>
+                            <tr>
+                                <th>Astuce / Secret</th>
+                                <th>Où le trouver</th>
+                                <th>Récompense</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><strong>Minerais rares</strong></td>
+                                <td>Dans les grottes près de la montagne et de la mine.</td>
+                                <td>Pièces d'or et amélioration d'équipement.</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Quêtes quotidiennes</strong></td>
+                                <td>Auprès des habitants au Ranch Principal.</td>
+                                <td>Points d'XP et accessoires exclusifs.</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Chevaux sauvages</strong></td>
+                                <td>Dans la Prairie Sauvage et près de la Plage.</td>
+                                <td>Possibilité d'apprivoiser de nouvelles robes.</td>
+                            </tr>
+                        </tbody>
+                    </table>
+
+                    <!-- Lien vers la vidéo TikTok de l'astuce -->
+                    <div class="zone-lien-bas">
+                        <a href="https://www.tiktok.com/search?q=horse%20valley%20roblox%20secrets" target="_blank" class="btn-lien btn-tiktok">
+                            Voir la vidéo TikTok de l'astuce
+                        </a>
+                    </div>
+                </div>
+            </section>
+
+        </div>
+
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>
+
+

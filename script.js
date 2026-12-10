@@ -1,53 +1,125 @@
-// Le script de tout le site, chargé par chaque page avec defer.
-// Sélection des éléments du HTML nécessaires pour l'interaction
+// Sélection des éléments du menu et du bouton de robe
 const menuBtn = document.getElementById("menu-btn");
 const menuList = document.getElementById("menu-list");
 const btnRobe = document.getElementById("btn-robe");
-const chevalAnime = document.getElementById("cheval-anime");
-const cadreAnimation = document.querySelector(".cadre-animation");
 
-// Liste des différentes robes disponibles dans le dossier img
+// Sélection des dégradés du cheval SVG
+const stopRobeHaut = document.getElementById("stop-robe-haut");
+const stopRobeMilieu = document.getElementById("stop-robe-milieu");
+const stopRobeBas = document.getElementById("stop-robe-bas");
+const stopFacetteHaut = document.getElementById("stop-facette-haut");
+const stopFacetteBas = document.getElementById("stop-facette-bas");
+
+// Sélection des groupes de pièces du cheval SVG
+const partiesClaires = document.querySelectorAll(".partie-robe-claire");
+const partiesCrin = document.querySelectorAll(".partie-crin");
+const partiesCrinFonce = document.querySelectorAll(".partie-crin-fonce");
+const partiesBasJambe = document.querySelectorAll(".partie-bas-jambe");
+const partiesSabot = document.querySelectorAll(".partie-sabot");
+
+// Liste des robes disponibles (inspirées du jeu Horse Valley)
 const robes = [
     {
-        src: "img/cheval-brun.gif",
-        alt: "Cheval animé à la robe brune",
-        couleurFond: "#ffffff"
+        nom: "Dorée (Palomino)",
+        haut: "#ffd426",
+        milieu: "#f39c12",
+        bas: "#6e3b14",
+        facetteHaut: "#ffe055",
+        facetteBas: "#d67e08",
+        claire: "#ffd93b",
+        crin: "#4a2511",
+        crinFonce: "#3a1c0c",
+        basJambe: "#5a3216",
+        sabot: "#3a1c0c"
     },
     {
-        src: "img/cheval-blanc.gif",
-        alt: "Cheval animé à la robe blanche",
-        couleurFond: "#e3f2fd"
+        nom: "Blanche (Licorne)",
+        haut: "#ffffff",
+        milieu: "#dfe6e9",
+        bas: "#b2bec3",
+        facetteHaut: "#ffffff",
+        facetteBas: "#cfd8dc",
+        claire: "#ffffff",
+        crin: "#a29bfe",
+        crinFonce: "#6c5ce7",
+        basJambe: "#b2bec3",
+        sabot: "#636e72"
     },
     {
-        src: "img/cheval-noir.gif",
-        alt: "Cheval animé à la robe noire",
-        couleurFond: "#fff3e0"
+        nom: "Noire (Frison)",
+        haut: "#4b4b4b",
+        milieu: "#2f3542",
+        bas: "#1e272e",
+        facetteHaut: "#57606f",
+        facetteBas: "#2f3542",
+        claire: "#636e72",
+        crin: "#1e272e",
+        crinFonce: "#0f1419",
+        basJambe: "#1e272e",
+        sabot: "#0f1419"
     },
     {
-        src: "img/cheval-arc-en-ciel.gif",
-        alt: "Cheval animé à la robe arc-en-ciel",
-        couleurFond: "#fce4ec"
+        nom: "Brune (Bai)",
+        haut: "#b35927",
+        milieu: "#8c3b14",
+        bas: "#3d1807",
+        facetteHaut: "#c96a34",
+        facetteBas: "#752e0d",
+        claire: "#d4753f",
+        crin: "#2b1206",
+        crinFonce: "#1a0a03",
+        basJambe: "#3d1807",
+        sabot: "#1a0a03"
+    },
+    {
+        nom: "Rose Bonbon",
+        haut: "#ff9ff3",
+        milieu: "#f368e0",
+        bas: "#b33771",
+        facetteHaut: "#ffb8f6",
+        facetteBas: "#e056fd",
+        claire: "#ffc8f8",
+        crin: "#ff6b81",
+        crinFonce: "#ee5253",
+        basJambe: "#c44569",
+        sabot: "#574b90"
     }
 ];
 
-// Index qui mémorise la robe actuellement affichée (0 = première robe)
-let indexRobeActuelle = 0;
+let indexRobe = 0;
 
-// Événement au clic sur le bouton "Menu" : affiche ou cache la liste
+// Ouverture et fermeture du menu déroulant
 menuBtn.addEventListener("click", function () {
     menuList.classList.toggle("cache");
 });
 
-// Événement au clic sur le bouton "Changer la robe du cheval"
+// Changement de couleur de robe au clic sur le bouton vert
 btnRobe.addEventListener("click", function () {
-    // Passe à la robe suivante et revient à 0 après la dernière
-    indexRobeActuelle = (indexRobeActuelle + 1) % robes.length;
+    indexRobe = (indexRobe + 1) % robes.length;
+    const robe = robes[indexRobe];
 
-    // Récupère les infos de la nouvelle robe
-    const robeChoisie = robes[indexRobeActuelle];
+    // Mise à jour des dégradés principaux du corps
+    stopRobeHaut.setAttribute("stop-color", robe.haut);
+    stopRobeMilieu.setAttribute("stop-color", robe.milieu);
+    stopRobeBas.setAttribute("stop-color", robe.bas);
+    stopFacetteHaut.setAttribute("stop-color", robe.facetteHaut);
+    stopFacetteBas.setAttribute("stop-color", robe.facetteBas);
 
-    // Met à jour l'image, le texte alternatif et la couleur du cadre
-    chevalAnime.src = robeChoisie.src;
-    chevalAnime.alt = robeChoisie.alt;
-    cadreAnimation.style.backgroundColor = robeChoisie.couleurFond;
+    // Mise à jour des facettes claires, crinière, queue, bas des jambes et sabots
+    partiesClaires.forEach(function (el) {
+        el.setAttribute("fill", robe.claire);
+    });
+    partiesCrin.forEach(function (el) {
+        el.setAttribute("fill", robe.crin);
+    });
+    partiesCrinFonce.forEach(function (el) {
+        el.setAttribute("fill", robe.crinFonce);
+    });
+    partiesBasJambe.forEach(function (el) {
+        el.setAttribute("fill", robe.basJambe);
+    });
+    partiesSabot.forEach(function (el) {
+        el.setAttribute("fill", robe.sabot);
+    });
 });
+
