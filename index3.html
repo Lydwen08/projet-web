@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Horse Valley - Lieux, Chevaux Magiques &amp; Événements</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- En-tête : Logo, Titre de la page 3 et Menu -->
+    <header>
+        <div class="logo-container">
+            <a href="index.html">
+                <img src="img/logo.png" alt="Logo Horse Valley" id="logo">
+            </a>
+        </div>
+
+        <h1 id="titre-page-lieu">Explorer les Lieux</h1>
+
+        <nav class="menu-container">
+            <button id="menu-btn" type="button">Menu</button>
+            <ul id="menu-list" class="cache">
+                <li><a href="index.html">Page 1 (Accueil)</a></li>
+                <li><a href="index2.html">Page 2 (Carte &amp; Races)</a></li>
+                <li><a href="index3.html">Page 3 (Lieux)</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main class="grille-page3">
+
+        <!-- COLONNE GAUCHE : Explication des endroits de la carte + retour carte -->
+        <section class="carte-bloc bloc-explication-lieu">
+            <div class="entete-bloc-carte">
+                <h2 id="nom-lieu">Explication des endroits de la carte</h2>
+                <a href="index2.html" class="lien-retour-carte" title="Ramène sur la carte">
+                    <span>&#8592;</span>
+                    <span>Ramène sur la carte</span>
+                </a>
+            </div>
+
+            <div class="cadre-contenu">
+                <p id="description-lieu" class="description-lieu">
+                    Clique sur un point de la carte (page 2) ou choisis un lieu ci-dessous pour voir sa description détaillée.
+                </p>
+
+                <ul id="liste-points-lieu" class="liste-points-carte">
+                    <li><strong>Boutique :</strong> équipements, accessoires et préparatifs pour ton cheval.</li>
+                    <li><strong>Reproduction :</strong> élevage et découverte de nouvelles robes.</li>
+                    <li><strong>Zone d'entrainements :</strong> exercices d'agilité, barils, saut et slalom.</li>
+                    <li><strong>Sorcière :</strong> zone mystérieuse et secrets cachés de l'île.</li>
+                    <li><strong>Mine :</strong> roches, grottes et minerais rares à récupérer.</li>
+                    <li><strong>Course :</strong> piste pour tester la vitesse et l'endurance.</li>
+                </ul>
+
+                <div class="selecteur-lieux">
+                    <a href="index3.html?lieu=boutique" class="btn-lieu-rapide">Boutique</a>
+                    <a href="index3.html?lieu=reproduction" class="btn-lieu-rapide">Reproduction</a>
+                    <a href="index3.html?lieu=entrainements" class="btn-lieu-rapide">Entraînements</a>
+                    <a href="index3.html?lieu=sorciere" class="btn-lieu-rapide">Sorcière</a>
+                    <a href="index3.html?lieu=mine" class="btn-lieu-rapide">Mine</a>
+                    <a href="index3.html?lieu=course" class="btn-lieu-rapide">Course</a>
+                </div>
+            </div>
+        </section>
+
+        <!-- COLONNE DROITE : Chevaux magiques (haut) + Événement spécial (bas) -->
+        <div class="colonne-droite-page3">
+
+            <section class="carte-bloc bloc-chevaux-magiques">
+                <h2>Chevaux magiques</h2>
+                <div class="cadre-contenu">
+                    <ul class="liste-entrainements">
+                        <li><strong>Cheval Céleste / Étoilé :</strong> crinière lumineuse et allure féerique.</li>
+                        <li><strong>Cheval des Brumes :</strong> associé aux zones mystérieuses et aux secrets de l'île.</li>
+                        <li><strong>Cheval de Magma / Cristaux :</strong> apparences rares liées aux zones extrêmes et à la mine.</li>
+                    </ul>
+                </div>
+            </section>
+
+            <section class="carte-bloc bloc-evenement-special">
+                <h2>Événement spécial</h2>
+                <div class="cadre-contenu">
+                    <p class="texte-pression">
+                        <strong>Attention :</strong> l'événement spécial de l'île n'est disponible que pour une durée limitée ! Ne rate pas ta chance de débloquer les récompenses exclusives avant la fin du temps imparti.
+                    </p>
+                    <p class="chrono-pression" id="chrono-event">
+                        Temps restant avant la fin : <span id="compteur-event">04:59</span> — Agis vite !
+                    </p>
+                    <div class="zone-lien-bas">
+                        <a href="index2.html" class="btn-lien btn-urgence">Rejoindre l'événement sur la carte</a>
+                    </div>
+                </div>
+            </section>
+
+        </div>
+
+        <!-- BANDE BAS : Crédit -->
+        <section class="carte-bloc bandeau-credit">
+            <h2>Crédit</h2>
+            <div class="cadre-contenu">
+                <p>
+                    Site fan non officiel dédié à <strong>Horse Valley</strong> sur Roblox — Carte issue d'une capture de jeu, animations SVG/CSS et pages réalisées pour le projet.
+                </p>
+            </div>
+        </section>
+
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>

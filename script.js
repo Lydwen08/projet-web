@@ -122,3 +122,100 @@ if (btnRobe) {
     });
 }
 
+
+/* Logique Page 3 : affichage selon ?lieu=... + chrono événement */
+const listePointsLieuEl = document.getElementById("liste-points-lieu");
+
+if (listePointsLieuEl) {
+    const lieuxHorseValley = {
+        boutique: {
+            titre: "Boutique",
+            description: "Point de passage clé pour équiper ton cheval et préparer tes sorties sur l'île.",
+            points: [
+                "Permet d'acheter du matériel et des accessoires pour ta monture.",
+                "Utile avant de partir en entraînement, en course ou en exploration.",
+                "À vérifier régulièrement pour optimiser ton équipement."
+            ]
+        },
+        reproduction: {
+            titre: "Reproduction",
+            description: "Zone dédiée à l'élevage et à la recherche de nouvelles robes chez tes chevaux.",
+            points: [
+                "Permet de faire évoluer ton écurie et de varier les apparences.",
+                "Idéal pour collectionner des robes rares ou originales.",
+                "Complète bien l'exploration et les découvertes sur l'île."
+            ]
+        },
+        entrainements: {
+            titre: "Zone d'entrainements",
+            description: "L'espace central pour faire progresser ton cheval sur les différents exercices.",
+            points: [
+                "Saut d'obstacles (Hurdles) et course de barils (Barrels).",
+                "Rond de longe (Round Pens) et slalom de piquets (Poles).",
+                "Améliore la vitesse, l'agilité et l'obéissance."
+            ]
+        },
+        sorciere: {
+            titre: "Sorcière",
+            description: "Un endroit mystérieux de la carte lié aux secrets et ambiances particulières.",
+            points: [
+                "Ambiance plus étrange et secrète que le reste de l'île.",
+                "Bon endroit à fouiller pour repérer des détails cachés.",
+                "S'accorde bien avec l'univers des chevaux magiques."
+            ]
+        },
+        mine: {
+            titre: "Mine",
+            description: "Zone rocheuse où l'on peut chercher des minerais et ressources utiles.",
+            points: [
+                "Située près des reliefs et des zones rocheuses de la carte.",
+                "Permet de récupérer des minerais rares et des récompenses.",
+                "Pratique pour faire progresser son équipement ou son stock."
+            ]
+        },
+        course: {
+            titre: "Course",
+            description: "La piste dédiée à la vitesse et à la maîtrise du cheval en mouvement.",
+            points: [
+                "Permet de tester la rapidité et l'endurance de ton cheval.",
+                "Demande de bien gérer les trajectoires et les virages.",
+                "Idéal pour mettre à l'épreuve les races les plus vives."
+            ]
+        }
+    };
+
+    const params = new URLSearchParams(window.location.search);
+    const cleLieu = (params.get("lieu") || "").toLowerCase();
+    const donneesLieu = lieuxHorseValley[cleLieu];
+
+    const nomLieuEl = document.getElementById("nom-lieu");
+    const descriptionLieuEl = document.getElementById("description-lieu");
+    const titrePageEl = document.getElementById("titre-page-lieu");
+
+    if (donneesLieu) {
+        document.title = `Horse Valley - ${donneesLieu.titre}`;
+        if (titrePageEl) titrePageEl.textContent = donneesLieu.titre;
+        if (nomLieuEl) nomLieuEl.textContent = donneesLieu.titre;
+        if (descriptionLieuEl) descriptionLieuEl.textContent = donneesLieu.description;
+
+        listePointsLieuEl.innerHTML = "";
+        donneesLieu.points.forEach((textePoint) => {
+            const li = document.createElement("li");
+            li.textContent = textePoint;
+            listePointsLieuEl.appendChild(li);
+        });
+    }
+
+    const compteurEl = document.getElementById("compteur-event");
+    if (compteurEl) {
+        let secondesRestantes = 4 * 60 + 59;
+        setInterval(() => {
+            if (secondesRestantes > 0) {
+                secondesRestantes -= 1;
+            }
+            const min = String(Math.floor(secondesRestantes / 60)).padStart(2, "0");
+            const sec = String(secondesRestantes % 60).padStart(2, "0");
+            compteurEl.textContent = `${min}:${sec}`;
+        }, 1000);
+    }
+}
