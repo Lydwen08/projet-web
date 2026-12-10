@@ -1,125 +1,124 @@
-// Sélection des éléments du menu et du bouton de robe
+// Menu déroulant (actif sur toutes les pages qui ont #menu-btn et #menu-list)
 const menuBtn = document.getElementById("menu-btn");
 const menuList = document.getElementById("menu-list");
+
+if (menuBtn && menuList) {
+    menuBtn.addEventListener("click", function () {
+        menuList.classList.toggle("cache");
+    });
+}
+
+// Changement de robe du cheval (actif uniquement sur la page 1 où se trouve #btn-robe)
 const btnRobe = document.getElementById("btn-robe");
 
-// Sélection des dégradés du cheval SVG
-const stopRobeHaut = document.getElementById("stop-robe-haut");
-const stopRobeMilieu = document.getElementById("stop-robe-milieu");
-const stopRobeBas = document.getElementById("stop-robe-bas");
-const stopFacetteHaut = document.getElementById("stop-facette-haut");
-const stopFacetteBas = document.getElementById("stop-facette-bas");
+if (btnRobe) {
+    const stopRobeHaut = document.getElementById("stop-robe-haut");
+    const stopRobeMilieu = document.getElementById("stop-robe-milieu");
+    const stopRobeBas = document.getElementById("stop-robe-bas");
+    const stopFacetteHaut = document.getElementById("stop-facette-haut");
+    const stopFacetteBas = document.getElementById("stop-facette-bas");
 
-// Sélection des groupes de pièces du cheval SVG
-const partiesClaires = document.querySelectorAll(".partie-robe-claire");
-const partiesCrin = document.querySelectorAll(".partie-crin");
-const partiesCrinFonce = document.querySelectorAll(".partie-crin-fonce");
-const partiesBasJambe = document.querySelectorAll(".partie-bas-jambe");
-const partiesSabot = document.querySelectorAll(".partie-sabot");
+    const partiesClaires = document.querySelectorAll(".partie-robe-claire");
+    const partiesCrin = document.querySelectorAll(".partie-crin");
+    const partiesCrinFonce = document.querySelectorAll(".partie-crin-fonce");
+    const partiesBasJambe = document.querySelectorAll(".partie-bas-jambe");
+    const partiesSabot = document.querySelectorAll(".partie-sabot");
 
-// Liste des robes disponibles (inspirées du jeu Horse Valley)
-const robes = [
-    {
-        nom: "Dorée (Palomino)",
-        haut: "#ffd426",
-        milieu: "#f39c12",
-        bas: "#6e3b14",
-        facetteHaut: "#ffe055",
-        facetteBas: "#d67e08",
-        claire: "#ffd93b",
-        crin: "#4a2511",
-        crinFonce: "#3a1c0c",
-        basJambe: "#5a3216",
-        sabot: "#3a1c0c"
-    },
-    {
-        nom: "Blanche (Licorne)",
-        haut: "#ffffff",
-        milieu: "#dfe6e9",
-        bas: "#b2bec3",
-        facetteHaut: "#ffffff",
-        facetteBas: "#cfd8dc",
-        claire: "#ffffff",
-        crin: "#a29bfe",
-        crinFonce: "#6c5ce7",
-        basJambe: "#b2bec3",
-        sabot: "#636e72"
-    },
-    {
-        nom: "Noire (Frison)",
-        haut: "#4b4b4b",
-        milieu: "#2f3542",
-        bas: "#1e272e",
-        facetteHaut: "#57606f",
-        facetteBas: "#2f3542",
-        claire: "#636e72",
-        crin: "#1e272e",
-        crinFonce: "#0f1419",
-        basJambe: "#1e272e",
-        sabot: "#0f1419"
-    },
-    {
-        nom: "Brune (Bai)",
-        haut: "#b35927",
-        milieu: "#8c3b14",
-        bas: "#3d1807",
-        facetteHaut: "#c96a34",
-        facetteBas: "#752e0d",
-        claire: "#d4753f",
-        crin: "#2b1206",
-        crinFonce: "#1a0a03",
-        basJambe: "#3d1807",
-        sabot: "#1a0a03"
-    },
-    {
-        nom: "Rose Bonbon",
-        haut: "#ff9ff3",
-        milieu: "#f368e0",
-        bas: "#b33771",
-        facetteHaut: "#ffb8f6",
-        facetteBas: "#e056fd",
-        claire: "#ffc8f8",
-        crin: "#ff6b81",
-        crinFonce: "#ee5253",
-        basJambe: "#c44569",
-        sabot: "#574b90"
-    }
-];
+    const robes = [
+        {
+            nom: "Dorée (Palomino)",
+            haut: "#ffd426",
+            milieu: "#f39c12",
+            bas: "#6e3b14",
+            facetteHaut: "#ffe055",
+            facetteBas: "#d67e08",
+            claire: "#ffd93b",
+            crin: "#4a2511",
+            crinFonce: "#3a1c0c",
+            basJambe: "#5a3216",
+            sabot: "#3a1c0c"
+        },
+        {
+            nom: "Blanche (Licorne)",
+            haut: "#ffffff",
+            milieu: "#dfe6e9",
+            bas: "#b2bec3",
+            facetteHaut: "#ffffff",
+            facetteBas: "#cfd8dc",
+            claire: "#ffffff",
+            crin: "#a29bfe",
+            crinFonce: "#6c5ce7",
+            basJambe: "#b2bec3",
+            sabot: "#636e72"
+        },
+        {
+            nom: "Noire (Frison)",
+            haut: "#4b4b4b",
+            milieu: "#2f3542",
+            bas: "#1e272e",
+            facetteHaut: "#57606f",
+            facetteBas: "#2f3542",
+            claire: "#636e72",
+            crin: "#1e272e",
+            crinFonce: "#0f1419",
+            basJambe: "#1e272e",
+            sabot: "#0f1419"
+        },
+        {
+            nom: "Brune (Bai)",
+            haut: "#b35927",
+            milieu: "#8c3b14",
+            bas: "#3d1807",
+            facetteHaut: "#c96a34",
+            facetteBas: "#752e0d",
+            claire: "#d4753f",
+            crin: "#2b1206",
+            crinFonce: "#1a0a03",
+            basJambe: "#3d1807",
+            sabot: "#1a0a03"
+        },
+        {
+            nom: "Rose Bonbon",
+            haut: "#ff9ff3",
+            milieu: "#f368e0",
+            bas: "#b33771",
+            facetteHaut: "#ffb8f6",
+            facetteBas: "#e056fd",
+            claire: "#ffc8f8",
+            crin: "#ff6b81",
+            crinFonce: "#ee5253",
+            basJambe: "#c44569",
+            sabot: "#574b90"
+        }
+    ];
 
-let indexRobe = 0;
+    let indexRobe = 0;
 
-// Ouverture et fermeture du menu déroulant
-menuBtn.addEventListener("click", function () {
-    menuList.classList.toggle("cache");
-});
+    btnRobe.addEventListener("click", function () {
+        indexRobe = (indexRobe + 1) % robes.length;
+        const robe = robes[indexRobe];
 
-// Changement de couleur de robe au clic sur le bouton vert
-btnRobe.addEventListener("click", function () {
-    indexRobe = (indexRobe + 1) % robes.length;
-    const robe = robes[indexRobe];
+        if (stopRobeHaut) stopRobeHaut.setAttribute("stop-color", robe.haut);
+        if (stopRobeMilieu) stopRobeMilieu.setAttribute("stop-color", robe.milieu);
+        if (stopRobeBas) stopRobeBas.setAttribute("stop-color", robe.bas);
+        if (stopFacetteHaut) stopFacetteHaut.setAttribute("stop-color", robe.facetteHaut);
+        if (stopFacetteBas) stopFacetteBas.setAttribute("stop-color", robe.facetteBas);
 
-    // Mise à jour des dégradés principaux du corps
-    stopRobeHaut.setAttribute("stop-color", robe.haut);
-    stopRobeMilieu.setAttribute("stop-color", robe.milieu);
-    stopRobeBas.setAttribute("stop-color", robe.bas);
-    stopFacetteHaut.setAttribute("stop-color", robe.facetteHaut);
-    stopFacetteBas.setAttribute("stop-color", robe.facetteBas);
-
-    // Mise à jour des facettes claires, crinière, queue, bas des jambes et sabots
-    partiesClaires.forEach(function (el) {
-        el.setAttribute("fill", robe.claire);
+        partiesClaires.forEach(function (el) {
+            el.setAttribute("fill", robe.claire);
+        });
+        partiesCrin.forEach(function (el) {
+            el.setAttribute("fill", robe.crin);
+        });
+        partiesCrinFonce.forEach(function (el) {
+            el.setAttribute("fill", robe.crinFonce);
+        });
+        partiesBasJambe.forEach(function (el) {
+            el.setAttribute("fill", robe.basJambe);
+        });
+        partiesSabot.forEach(function (el) {
+            el.setAttribute("fill", robe.sabot);
+        });
     });
-    partiesCrin.forEach(function (el) {
-        el.setAttribute("fill", robe.crin);
-    });
-    partiesCrinFonce.forEach(function (el) {
-        el.setAttribute("fill", robe.crinFonce);
-    });
-    partiesBasJambe.forEach(function (el) {
-        el.setAttribute("fill", robe.basJambe);
-    });
-    partiesSabot.forEach(function (el) {
-        el.setAttribute("fill", robe.sabot);
-    });
-});
+}
 

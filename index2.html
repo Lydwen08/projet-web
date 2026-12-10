@@ -22,8 +22,8 @@
             <button id="menu-btn" type="button">Menu</button>
             <ul id="menu-list" class="cache">
                 <li><a href="index.html">Page 1 (Accueil)</a></li>
-                <li><a href="page2.html">Page 2 (Carte &amp; Races)</a></li>
-                <li><a href="page3.html">Page 3 (Lieux)</a></li>
+                <li><a href="index2.html">Page 2 (Carte &amp; Races)</a></li>
+                <li><a href="index3.html">Page 3 (Lieux)</a></li>
             </ul>
         </nav>
     </header>
@@ -34,7 +34,7 @@
         <!-- COLONNE GAUCHE -->
         <div class="colonne-gauche">
 
-            <!-- Bloc 1 : Liste des Chevaux (Tableau comparatif Jeu vs Réalité) -->
+             <!-- Bloc 1 : Liste des Chevaux (Tableau comparatif Jeu vs Réalité) -->
             <section class="carte-bloc">
                 <h2>Liste des Chevaux</h2>
                 <div class="cadre-contenu">
@@ -52,30 +52,48 @@
                                 <td><strong>Quarter Horse</strong></td>
                                 <td>Rapide en sprint et idéal pour les barils.</td>
                                 <td>Cheval musclé de ranch américain, très agile.</td>
-                                <td><a href="img/quarter-horse.png" target="_blank" class="lien-img">Voir image</a></td>
+                                <td>
+                                    <div class="liens-apercu">
+                                        <a href="https://thumb.wikimedia.org/wikipedia/commons/thumb/0/01/Sorrel_gelding.jpg/960px-Sorrel_gelding.jpg?utm_source=fr.wikipedia.org&amp;utm_campaign=parser&amp;utm_content=thumbnail" target="_blank" rel="noopener noreferrer" class="lien-img">Voir image</a>
+                                        <a href="https://commons.wikimedia.org/wiki/File:Sorrel_gelding.jpg" target="_blank" rel="noopener noreferrer" class="lien-source">Source</a>
+                                    </div>
+                                </td>
                             </tr>
                             <tr>
                                 <td><strong>Pur-sang Arabe</strong></td>
                                 <td>Endurance élevée et allure élégante.</td>
                                 <td>Race ancienne du désert, connue pour sa résistance.</td>
-                                <td><a href="img/arabe.png" target="_blank" class="lien-img">Voir image</a></td>
+                                <td>
+                                    <div class="liens-apercu">
+                                        <a href="https://www.horseee.fr/wp-content/uploads/2026/06/pur-sang-arabe-1536x900.png" target="_blank" rel="noopener noreferrer" class="lien-img">Voir image</a>
+                                    </div>
+                                </td>
                             </tr>
                             <tr>
                                 <td><strong>Frison</strong></td>
                                 <td>Robe noire brillante et crinière longue.</td>
                                 <td>Cheval originaire des Pays-Bas, calme et majestueux.</td>
-                                <td><a href="img/frison.png" target="_blank" class="lien-img">Voir image</a></td>
+                                <td>
+                                    <div class="liens-apercu">
+                                        <a href="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTtX6IYXYRMXfm2H1f35JIG9XASy6RNV9F_rqAqDArXlQ&amp;s=10" target="_blank" rel="noopener noreferrer" class="lien-img">Voir image</a>
+                                    </div>
+                                </td>
                             </tr>
                             <tr>
                                 <td><strong>Mustang</strong></td>
                                 <td>Cheval sauvage rapide trouvé sur l'île.</td>
                                 <td>Cheval semi-sauvage d'Amérique du Nord, très robuste.</td>
-                                <td><a href="img/mustang.png" target="_blank" class="lien-img">Voir image</a></td>
+                                <td>
+                                    <div class="liens-apercu">
+                                        <a href="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQ-NyvxPPGwePZvwBWOs0i8S8uyfOWv5ox2hFH-MiSsWw&amp;s=10" target="_blank" rel="noopener noreferrer" class="lien-img">Voir image</a>
+                                    </div>
+                                </td>
                             </tr>
                         </tbody>
                     </table>
                 </div>
             </section>
+
 
             <!-- Bloc 2 : Carte interactive de l'île de Horse Valley -->
             <section class="carte-bloc">
@@ -83,7 +101,7 @@
                 <div class="cadre-contenu bloc-carte">
                     <p class="sous-titre-carte">Carte interactive — clique sur un point coloré pour découvrir le lieu</p>
 
-                    <!-- Carte SVG de l'île avec points cliquables menant vers la page 3 -->
+                    <!-- Carte SVG de l'île avec points cliquables menant vers index3.html -->
                     <svg id="carte-ile-svg" viewBox="0 0 420 260" role="img" aria-label="Carte interactive de l'île de Horse Valley">
                         <!-- Océan -->
                         <rect x="0" y="0" width="420" height="260" rx="18" fill="#81ecec" />
@@ -100,33 +118,33 @@
                         <path d="M 115,105 Q 160,85 190,95 T 285,80 Q 305,130 315,175 Q 245,170 215,155 Q 165,175 130,190"
                               fill="none" stroke="#2d3436" stroke-width="2.5" stroke-dasharray="6,6" />
 
-                        <!-- Points colorés cliquables vers page3.html avec paramètre ?lieu=... -->
-                        <a href="page3.html?lieu=ranch" class="point-carte" aria-label="Aller au Ranch Principal">
+                        <!-- Points colorés cliquables vers index3.html avec paramètre ?lieu=... -->
+                        <a href="index3.html?lieu=ranch" class="point-carte" aria-label="Aller au Ranch Principal">
                             <circle cx="215" cy="155" r="10" fill="#ff7675" stroke="#ffffff" stroke-width="2.5" />
                             <text x="215" y="139" text-anchor="middle" font-size="11" font-weight="bold" fill="#2d3436">Ranch</text>
                         </a>
 
-                        <a href="page3.html?lieu=plage" class="point-carte" aria-label="Aller à la Plage Dorée">
+                        <a href="index3.html?lieu=plage" class="point-carte" aria-label="Aller à la Plage Dorée">
                             <circle cx="130" cy="190" r="10" fill="#ffeaa7" stroke="#2d3436" stroke-width="2" />
                             <text x="130" y="212" text-anchor="middle" font-size="11" font-weight="bold" fill="#2d3436">Plage</text>
                         </a>
 
-                        <a href="page3.html?lieu=foret" class="point-carte" aria-label="Aller à la Forêt Mystique">
+                        <a href="index3.html?lieu=foret" class="point-carte" aria-label="Aller à la Forêt Mystique">
                             <circle cx="115" cy="105" r="10" fill="#a29bfe" stroke="#ffffff" stroke-width="2.5" />
                             <text x="115" y="90" text-anchor="middle" font-size="11" font-weight="bold" fill="#2d3436">Forêt</text>
                         </a>
 
-                        <a href="page3.html?lieu=mine" class="point-carte" aria-label="Aller à la Mine aux Cristaux">
+                        <a href="index3.html?lieu=mine" class="point-carte" aria-label="Aller à la Mine aux Cristaux">
                             <circle cx="190" cy="95" r="10" fill="#0984e3" stroke="#ffffff" stroke-width="2.5" />
                             <text x="190" y="80" text-anchor="middle" font-size="11" font-weight="bold" fill="#2d3436">Mine</text>
                         </a>
 
-                        <a href="page3.html?lieu=volcan" class="point-carte" aria-label="Aller au Volcan">
+                        <a href="index3.html?lieu=volcan" class="point-carte" aria-label="Aller au Volcan">
                             <circle cx="285" cy="80" r="10" fill="#d63031" stroke="#ffffff" stroke-width="2.5" />
                             <text x="285" y="65" text-anchor="middle" font-size="11" font-weight="bold" fill="#2d3436">Volcan</text>
                         </a>
 
-                        <a href="page3.html?lieu=prairie" class="point-carte" aria-label="Aller à la Prairie Sauvage">
+                        <a href="index3.html?lieu=prairie" class="point-carte" aria-label="Aller à la Prairie Sauvage">
                             <circle cx="315" cy="175" r="10" fill="#00b894" stroke="#ffffff" stroke-width="2.5" />
                             <text x="315" y="196" text-anchor="middle" font-size="11" font-weight="bold" fill="#2d3436">Prairie</text>
                         </a>
@@ -214,5 +232,4 @@
     <script src="script.js"></script>
 </body>
 </html>
-
 

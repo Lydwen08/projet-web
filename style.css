@@ -259,3 +259,186 @@ h1 {
         transform: rotate(-14deg);
     }
 }
+
+/* --- PAGE 2 : GRILLE 2 COLONNES, TABLEAUX ET BLOCS --- */
+.grille-page2 {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 28px;
+    max-width: 1240px;
+    margin: 0 auto;
+    align-items: start;
+}
+
+.colonne-gauche,
+.colonne-droite {
+    display: flex;
+    flex-direction: column;
+    gap: 28px;
+}
+
+.carte-bloc {
+    background-color: #ffffff;
+    border: 4px solid #70a1ff;
+    border-radius: 24px;
+    padding: 20px;
+    box-shadow: 0 6px 0 #70a1ff;
+}
+
+.carte-bloc h2 {
+    display: inline-block;
+    background-color: #ffeaa7;
+    border: 3px solid #f7b731;
+    border-radius: 16px;
+    padding: 6px 18px;
+    font-size: 1.35rem;
+    color: #3b2f2f;
+    margin-bottom: 16px;
+    box-shadow: 0 4px 0 #f7b731;
+}
+
+.cadre-contenu {
+    background-color: #f9fffb;
+    border: 3px dashed #7bed9f;
+    border-radius: 18px;
+    padding: 14px;
+}
+
+/* Tableaux comparatif et astuces */
+.tableau-hv {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.95rem;
+}
+
+.tableau-hv th,
+.tableau-hv td {
+    border: 2px solid #dfe6e9;
+    padding: 9px 10px;
+    text-align: left;
+    vertical-align: top;
+}
+
+.tableau-hv th {
+    background-color: #ffd3b6;
+    color: #3b2f2f;
+    font-weight: 700;
+}
+
+.tableau-hv tr:nth-child(even) td {
+    background-color: #f4fbf7;
+}
+
+.lien-img {
+    color: #1e3799;
+    font-weight: 600;
+    text-decoration: underline;
+}
+
+/* Carte et raccourcis de lieux */
+.bloc-carte {
+    text-align: center;
+}
+
+.sous-titre-carte {
+    font-size: 0.95rem;
+    margin-bottom: 12px;
+    color: #57606f;
+}
+
+#carte-ile-svg {
+    width: 100%;
+    max-width: 440px;
+    height: auto;
+    border-radius: 16px;
+    display: block;
+    margin: 0 auto 14px;
+}
+
+.point-carte {
+    cursor: pointer;
+    transition: opacity 0.15s;
+}
+
+.point-carte:hover {
+    opacity: 0.8;
+}
+
+.liens-lieux-carte {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 8px;
+    margin-bottom: 14px;
+}
+
+.badge-lieu {
+    text-decoration: none;
+    background-color: #fff275;
+    border: 2px solid #f7b731;
+    border-radius: 12px;
+    padding: 4px 12px;
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: #3b2f2f;
+}
+
+.badge-lieu:hover {
+    background-color: #ffeaa7;
+}
+
+/* Liste des entraînements */
+.liste-entrainements {
+    list-style: disc;
+    padding-left: 22px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    line-height: 1.45;
+}
+
+/* Boutons de liens vidéo en bas des blocs */
+.zone-lien-bas {
+    margin-top: 14px;
+    text-align: center;
+}
+
+.btn-lien {
+    display: inline-block;
+    text-decoration: none;
+    background-color: #7bed9f;
+    color: #1e3799;
+    font-weight: 700;
+    border: 3px solid #2ed573;
+    border-radius: 16px;
+    padding: 8px 18px;
+    box-shadow: 0 4px 0 #2ed573;
+    transition: transform 0.1s;
+}
+
+.btn-lien:hover {
+    background-color: #9bf6b8;
+}
+
+.btn-lien:active {
+    transform: translateY(3px);
+    box-shadow: 0 1px 0 #2ed573;
+}
+
+.btn-tiktok {
+    background-color: #ffd3b6;
+    color: #3b2f2f;
+    border-color: #ffaaa5;
+    box-shadow: 0 4px 0 #ffaaa5;
+}
+
+.btn-tiktok:hover {
+    background-color: #ffe2ce;
+}
+
+/* Passage sur une seule colonne sur petits écrans */
+@media (max-width: 900px) {
+    .grille-page2 {
+        grid-template-columns: 1fr;
+    }
+}
