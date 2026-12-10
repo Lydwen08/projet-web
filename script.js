@@ -6,25 +6,25 @@ const btnRobe = document.getElementById("btn-robe");
 const chevalAnime = document.getElementById("cheval-anime");
 const cadreAnimation = document.querySelector(".cadre-animation");
 
-// Liste des différentes robes disponibles pour le cheval
+// Liste des différentes robes disponibles dans le dossier img
 const robes = [
     {
-        src: "images/cheval-brun.gif",
+        src: "img/cheval-brun.gif",
         alt: "Cheval animé à la robe brune",
         couleurFond: "#ffffff"
     },
     {
-        src: "images/cheval-blanc.gif",
+        src: "img/cheval-blanc.gif",
         alt: "Cheval animé à la robe blanche",
         couleurFond: "#e3f2fd"
     },
     {
-        src: "images/cheval-noir.gif",
+        src: "img/cheval-noir.gif",
         alt: "Cheval animé à la robe noire",
         couleurFond: "#fff3e0"
     },
     {
-        src: "images/cheval-arc-en-ciel.gif",
+        src: "img/cheval-arc-en-ciel.gif",
         alt: "Cheval animé à la robe arc-en-ciel",
         couleurFond: "#fce4ec"
     }
