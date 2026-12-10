@@ -100,54 +100,40 @@
                 <div class="cadre-contenu bloc-carte">
                     <p class="sous-titre-carte">Carte interactive — clique sur un point coloré pour découvrir le lieu</p>
 
-                    <!-- Carte SVG de l'île avec points cliquables menant vers index3.html -->
-                    <svg id="carte-ile-svg" viewBox="0 0 420 260" role="img" aria-label="Carte interactive de l'île de Horse Valley">
-                        <!-- Océan -->
-                        <rect x="0" y="0" width="420" height="260" rx="18" fill="#81ecec" />
+                                        <!-- Carte image de l'île avec points cliquables vers index3.html -->
+                    <div class="carte-interactive-wrap">
+                        <img src="img/carte-horse-valley.jpg" alt="Carte de l'île de Horse Valley" class="photo-carte">
 
-                        <!-- Contour de l'île -->
-                        <path d="M 85,55 Q 150,30 220,45 Q 300,35 340,85 Q 375,140 345,195 Q 290,235 210,220 Q 130,235 80,190 Q 45,120 85,55 Z"
-                              fill="#55efc4" stroke="#00b894" stroke-width="4" />
-
-                        <!-- Montagnes au nord -->
-                        <polygon points="175,65 195,42 215,65" fill="#b2bec3" stroke="#636e72" stroke-width="2" />
-                        <polygon points="198,68 218,45 238,68" fill="#dfe6e9" stroke="#636e72" stroke-width="2" />
-
-                        <!-- Sentiers pointillés reliant les lieux -->
-                        <path d="M 115,105 Q 160,85 190,95 T 285,80 Q 305,130 315,175 Q 245,170 215,155 Q 165,175 130,190"
-                              fill="none" stroke="#2d3436" stroke-width="2.5" stroke-dasharray="6,6" />
-
-                        <!-- Points colorés cliquables vers index3.html avec paramètre ?lieu=... -->
-                        <a href="index3.html?lieu=ranch" class="point-carte" aria-label="Aller au Ranch Principal">
-                            <circle cx="215" cy="155" r="10" fill="#ff7675" stroke="#ffffff" stroke-width="2.5" />
-                            <text x="215" y="139" text-anchor="middle" font-size="11" font-weight="bold" fill="#2d3436">Ranch</text>
+                        <a href="index3.html?lieu=boutique" class="point-lieu point-boutique" title="Boutique">
+                            <span class="pastille"></span>
+                            <span class="etiquette-lieu">Boutique</span>
                         </a>
 
-                        <a href="index3.html?lieu=plage" class="point-carte" aria-label="Aller à la Plage Dorée">
-                            <circle cx="130" cy="190" r="10" fill="#ffeaa7" stroke="#2d3436" stroke-width="2" />
-                            <text x="130" y="212" text-anchor="middle" font-size="11" font-weight="bold" fill="#2d3436">Plage</text>
+                        <a href="index3.html?lieu=reproduction" class="point-lieu point-reproduction" title="Reproduction">
+                            <span class="pastille"></span>
+                            <span class="etiquette-lieu">Reproduction</span>
                         </a>
 
-                        <a href="index3.html?lieu=foret" class="point-carte" aria-label="Aller à la Forêt Mystique">
-                            <circle cx="115" cy="105" r="10" fill="#a29bfe" stroke="#ffffff" stroke-width="2.5" />
-                            <text x="115" y="90" text-anchor="middle" font-size="11" font-weight="bold" fill="#2d3436">Forêt</text>
+                        <a href="index3.html?lieu=entrainements" class="point-lieu point-entrainements" title="Zone d'entrainements">
+                            <span class="pastille"></span>
+                            <span class="etiquette-lieu">Entraînements</span>
                         </a>
 
-                        <a href="index3.html?lieu=mine" class="point-carte" aria-label="Aller à la Mine aux Cristaux">
-                            <circle cx="190" cy="95" r="10" fill="#0984e3" stroke="#ffffff" stroke-width="2.5" />
-                            <text x="190" y="80" text-anchor="middle" font-size="11" font-weight="bold" fill="#2d3436">Mine</text>
+                        <a href="index3.html?lieu=sorciere" class="point-lieu point-sorciere" title="Sorcière">
+                            <span class="pastille"></span>
+                            <span class="etiquette-lieu">Sorcière</span>
                         </a>
 
-                        <a href="index3.html?lieu=volcan" class="point-carte" aria-label="Aller au Volcan">
-                            <circle cx="285" cy="80" r="10" fill="#d63031" stroke="#ffffff" stroke-width="2.5" />
-                            <text x="285" y="65" text-anchor="middle" font-size="11" font-weight="bold" fill="#2d3436">Volcan</text>
+                        <a href="index3.html?lieu=mine" class="point-lieu point-mine" title="Mine">
+                            <span class="pastille"></span>
+                            <span class="etiquette-lieu">Mine</span>
                         </a>
 
-                        <a href="index3.html?lieu=prairie" class="point-carte" aria-label="Aller à la Prairie Sauvage">
-                            <circle cx="315" cy="175" r="10" fill="#00b894" stroke="#ffffff" stroke-width="2.5" />
-                            <text x="315" y="196" text-anchor="middle" font-size="11" font-weight="bold" fill="#2d3436">Prairie</text>
+                        <a href="index3.html?lieu=course" class="point-lieu point-course" title="Course">
+                            <span class="pastille"></span>
+                            <span class="etiquette-lieu">Course</span>
                         </a>
-                    </svg>
+                    </div>
 
                     <!-- Lien vers une vidéo de la carte -->
                     <div class="zone-lien-bas">
