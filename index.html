@@ -1,26 +1,50 @@
 <!DOCTYPE html>
 <html lang="fr">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Titre de mon site</title>
-  <link rel="stylesheet" href="style.css">
-  <script src="script.js" defer></script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Horse Valley - Accueil</title>
+    <!-- Lien vers la feuille de style CSS -->
+    <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <header>
-    <h1>Titre de mon site</h1>
-    <nav>
-      <a href="index.html">Accueil</a>
-    </nav>
-  </header>
 
-  <main>
-    <p>Site en construction.</p>
-  </main>
+    <!-- En-tête de la page : Logo, Titre et Menu -->
+    <header>
+        <!-- Logo en haut à gauche -->
+        <div class="logo-container">
+            <img src="images/logo-horse-valley.png" alt="Logo Horse Valley" id="logo">
+        </div>
 
-  <footer>
-    <p>Prénom Nom · 3MOCINF1 · Gymnase du Bugnon</p>
-  </footer>
+        <!-- Titre principal au centre -->
+        <h1>Horse Valley</h1>
+
+        <!-- Menu déroulant en haut à droite -->
+        <nav class="menu-container">
+            <button id="menu-btn" type="button">Menu</button>
+            <ul id="menu-list" class="cache">
+                <li><a href="page1.html">Page 1</a></li>
+                <li><a href="page2.html">Page 2</a></li>
+                <li><a href="page3.html">Page 3</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- Contenu principal de la page -->
+    <main>
+        <section class="zone-cheval">
+            <!-- Bouton vert à gauche pour changer la couleur (robe) du cheval -->
+            <button id="btn-robe" type="button">Changer la robe du cheval</button>
+
+            <!-- Cadre central pour afficher le cheval animé -->
+            <div class="cadre-animation">
+                <img src="images/cheval-brun.gif" alt="Cheval animé de Horse Valley" id="cheval-anime">
+            </div>
+        </section>
+    </main>
+
+    <!-- Lien vers le fichier JavaScript (placé à la fin pour que le HTML charge d'abord) -->
+    <script src="script.js"></script>
 </body>
 </html>
+
