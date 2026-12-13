@@ -166,16 +166,95 @@ if (listeLieuxCarteEl) {
 
     const compteurEl = document.getElementById("compteur-event");
     if (compteurEl) {
-        let secondesRestantes = 4 * 60 + 59;
+        let secondesRestantes = 2 * 60 + 15;
         setInterval(function () {
             if (secondesRestantes > 0) {
                 secondesRestantes -= 1;
+            } else {
+                secondesRestantes = 2 * 60 + 15;
             }
             const min = String(Math.floor(secondesRestantes / 60)).padStart(2, "0");
             const sec = String(secondesRestantes % 60).padStart(2, "0");
             compteurEl.textContent = min + ":" + sec;
         }, 1000);
     }
+}
+
+// Pop-up Dark Pattern (Page 3)
+const popupDark = document.getElementById("popup-dark");
+const btnOuvrirPiege = document.getElementById("btn-ouvrir-piege");
+
+if (popupDark) {
+    const fermerPopup = document.getElementById("fermer-popup");
+    const btnOuiPopup = document.getElementById("btn-oui-popup");
+    const btnNonPopup = document.getElementById("btn-non-popup");
+    const etapeChoix = document.getElementById("etape-choix");
+    const formPiege = document.getElementById("form-piege");
+    const messagePiege = document.getElementById("message-piege");
+    const btnQuitterPiege = document.getElementById("btn-quitter-piege");
+    const chronoPopup = document.getElementById("chrono-popup");
+
+    function reinitialiserPopup() {
+        if (etapeChoix) etapeChoix.classList.remove("cache");
+        if (formPiege) {
+            formPiege.classList.add("cache");
+            formPiege.reset();
+        }
+        if (messagePiege) {
+            messagePiege.textContent = "";
+            messagePiege.classList.add("cache");
+        }
+        if (btnQuitterPiege) {
+            btnQuitterPiege.classList.add("cache");
+        }
+    }
+
+    function ouvrirPopup() {
+        reinitialiserPopup();
+        popupDark.classList.remove("cache");
+    }
+
+    function fermerLaPopup() {
+        popupDark.classList.add("cache");
+    }
+
+    if (btnOuvrirPiege) {
+        btnOuvrirPiege.addEventListener("click", ouvrirPopup);
+    }
+
+    setTimeout(ouvrirPopup, 2500);
+
+    let secPopup = 45;
+    setInterval(function () {
+        if (!popupDark.classList.contains("cache") && secPopup > 0) {
+            secPopup -= 1;
+            if (chronoPopup) {
+                chronoPopup.textContent = "00:" + String(secPopup).padStart(2, "0");
+            }
+        }
+    }, 1000);
+
+    if (btnOuiPopup && etapeChoix && formPiege) {
+        btnOuiPopup.addEventListener("click", function () {
+            etapeChoix.classList.add("cache");
+            formPiege.classList.remove("cache");
+        });
+    }
+
+    if (formPiege && messagePiege) {
+        formPiege.addEventListener("submit", function (event) {
+            event.preventDefault();
+            messagePiege.textContent = "Piégé ! C'était un Dark Pattern : ne donne jamais tes infos bancaires sous la pression d'un compte à rebours !";
+            messagePiege.classList.remove("cache");
+            if (btnQuitterPiege) {
+                btnQuitterPiege.classList.remove("cache");
+            }
+        });
+    }
+
+    if (btnQuitterPiege) btnQuitterPiege.addEventListener("click", fermerLaPopup);
+    if (btnNonPopup) btnNonPopup.addEventListener("click", fermerLaPopup);
+    if (fermerPopup) fermerPopup.addEventListener("click", fermerLaPopup);
 }
 
 

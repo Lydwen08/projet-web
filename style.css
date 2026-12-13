@@ -600,8 +600,9 @@ h1 {
     color: #d94e4e;
 }
 
-/* 3 chevaux magiques : nom, allure & talismans */
-.liste-chevaux-magiques {
+/* 3 chevaux magiques / spéciaux : nom, allure & talismans */
+.liste-chevaux-magiques,
+.liste-chevaux-spéicaux {
     list-style: none;
     padding: 0;
     margin: 0;
@@ -610,7 +611,8 @@ h1 {
     gap: 12px;
 }
 
-.carte-cheval-magique {
+.carte-cheval-magique,
+.carte-cheval-spéciaux {
     background-color: #ffffff;
     border: 3px solid #dfe6e9;
     border-left: 6px solid #70a1ff;
@@ -618,19 +620,23 @@ h1 {
     padding: 12px 14px;
 }
 
-.carte-cheval-magique:nth-child(1) {
+.carte-cheval-magique:nth-child(1),
+.carte-cheval-spéciaux:nth-child(1) {
     border-left-color: #f7b731;
 }
 
-.carte-cheval-magique:nth-child(2) {
+.carte-cheval-magique:nth-child(2),
+.carte-cheval-spéciaux:nth-child(2) {
     border-left-color: #a55eea;
 }
 
-.carte-cheval-magique:nth-child(3) {
+.carte-cheval-magique:nth-child(3),
+.carte-cheval-spéciaux:nth-child(3) {
     border-left-color: #2ed573;
 }
 
-.nom-cheval-magique {
+.nom-cheval-magique,
+.nom-cheval-spéciaux {
     font-weight: 700;
     font-size: 1.02rem;
     color: #3b2f2f;
@@ -638,7 +644,9 @@ h1 {
 }
 
 .allure-cheval-magique,
-.talisman-cheval-magique {
+.talisman-cheval-magique,
+.allure-cheval-spéciaux,
+.talisman-cheval-spéciaux {
     margin-top: 4px;
     font-size: 0.9rem;
     line-height: 1.45;
@@ -695,5 +703,133 @@ h1 {
     .grille-page3 {
         grid-template-columns: 1fr;
     }
+}
+
+.dark-pattern-actions {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+}
+
+.lien-culpabilisant {
+    background: none;
+    border: none;
+    font-family: 'Fredoka', sans-serif;
+    font-size: 0.78rem;
+    color: #9ca3af;
+    text-decoration: underline;
+    opacity: 0.85;
+    cursor: pointer;
+}
+
+.lien-culpabilisant:hover {
+    color: #6b7280;
+}
+
+/* --- POP-UP DARK PATTERN --- */
+.popup-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.65);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 999;
+    padding: 15px;
+}
+
+.popup-contenu {
+    position: relative;
+    background-color: #ffffff;
+    border: 5px solid #ff4757;
+    border-radius: 25px;
+    padding: 25px;
+    max-width: 440px;
+    width: 100%;
+    text-align: center;
+    box-shadow: 0 10px 0 #ff4757;
+    animation: apparition-popup 0.25s ease-out;
+}
+
+@keyframes apparition-popup {
+    from {
+        transform: scale(0.8);
+        opacity: 0;
+    }
+    to {
+        transform: scale(1);
+        opacity: 1;
+    }
+}
+
+.popup-contenu h2 {
+    background-color: #ff4757;
+    color: #ffffff;
+    border: none;
+    box-shadow: none;
+    margin-bottom: 12px;
+}
+
+.popup-texte {
+    margin-bottom: 18px;
+    line-height: 1.45;
+}
+
+.btn-fermer-discret {
+    position: absolute;
+    top: 10px;
+    right: 12px;
+    background: none;
+    border: none;
+    color: #dfe6e9;
+    font-size: 1.1rem;
+    cursor: pointer;
+}
+
+.btn-fermer-discret:hover {
+    color: #b2bec3;
+}
+
+.popup-actions {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    align-items: center;
+}
+
+.form-piege {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-top: 10px;
+}
+
+.alerte-piege {
+    font-size: 0.92rem;
+    color: #d63031;
+}
+
+.form-piege input {
+    padding: 10px;
+    border: 2px solid #dfe6e9;
+    border-radius: 12px;
+    font-family: 'Fredoka', sans-serif;
+    font-size: 0.95rem;
+}
+
+.message-piege {
+    margin-top: 8px;
+    font-weight: 700;
+    color: #2ed573;
+    font-size: 0.95rem;
+}
+
+/* Garantit que .cache masque toujours la pop-up et le formulaire */
+.cache {
+    display: none !important;
 }
 
