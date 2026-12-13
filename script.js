@@ -179,4 +179,4 @@ if (listeLieuxCarteEl) {
 }
 
 
-document.getElementById("menu-btn").click();
+
