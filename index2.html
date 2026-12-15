@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Horse Valley - Races, Carte &amp; Astuces</title>
+    <title id="titre-page2">Horse Valley - Races, Carte &amp; Astuces</title>
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -16,7 +16,9 @@
             </a>
         </div>
 
-        <h1>Explorer Horse Valley</h1>
+        <h1 id="titre-h1-page2">Explorer Horse Valley</h1>
+
+        <button id="btn-langue" class="btn-langue" type="button" data-lang="fr">EN</button>
 
         <nav class="menu-container">
             <button id="menu-btn" type="button">Menu</button>
@@ -34,11 +36,11 @@
         <!-- COLONNE GAUCHE -->
         <div class="colonne-gauche">
 
-             <!-- Bloc 1 : Liste des Chevaux (Tableau comparatif Jeu vs Réalité) -->
+            <!-- Bloc 1 : Liste des Chevaux (Tableau comparatif Jeu vs Réalité) -->
             <section class="carte-bloc">
-                <h2>Liste des Chevaux</h2>
+                <h2 id="titre-liste-chevaux">Liste des Chevaux</h2>
                 <div class="cadre-contenu">
-                    <table class="tableau-hv">
+                    <table class="tableau-hv" id="tableau-chevaux">
                         <thead>
                             <tr>
                                 <th>Race</th>
@@ -93,11 +95,12 @@
                 </div>
             </section>
 
-
             <!-- Bloc 2 : Carte interactive de l'île de Horse Valley -->
-                     <!-- Carte image de l'île avec points rouges cliquables vers index3.html -->
+            <section class="carte-bloc bloc-carte">
+                <h2 id="titre-carte-ile">Carte de Horse Valley</h2>
+                <div class="cadre-contenu">
                     <div class="carte-interactive-wrap">
-                        <img src="img/carte-horse-valley.jpg" alt="Carte de l'île de Horse Valley" class="photo-carte">
+                        <img src="img/carte-horse-valley.jpg" alt="Carte de l'île de Horse Valley" id="img-carte-hv" class="photo-carte">
 
                         <a href="index3.html?lieu=boutique" class="point-lieu point-boutique" title="Boutique" aria-label="Boutique"></a>
                         <a href="index3.html?lieu=reproduction" class="point-lieu point-reproduction" title="Reproduction" aria-label="Reproduction"></a>
@@ -107,10 +110,9 @@
                         <a href="index3.html?lieu=course" class="point-lieu point-course" title="Course" aria-label="Course"></a>
                     </div>
 
-
                     <!-- Lien vers une vidéo de la carte -->
                     <div class="zone-lien-bas">
-                        <a href="https://www.youtube.com/watch?v=luWHOF71DjQr" target="_blank" class="btn-lien">
+                        <a href="https://www.youtube.com/watch?v=luWHOF71DjQr" target="_blank" rel="noopener noreferrer" id="btn-video-carte" class="btn-lien">
                             Voir la vidéo de la carte
                         </a>
                     </div>
@@ -124,9 +126,9 @@
 
             <!-- Bloc 3 : Les Activités à cheval (Liste des entraînements) -->
             <section class="carte-bloc">
-                <h2>Les Activités à cheval</h2>
+                <h2 id="titre-activites">Les Activités à cheval</h2>
                 <div class="cadre-contenu">
-                    <ul class="liste-entrainements">
+                    <ul class="liste-entrainements" id="liste-activites">
                         <li>
                             <strong>Strength (Saut d'obstacles) :</strong> améliore la force du cheval en franchissant des barres colorées.
                         </li>
@@ -145,9 +147,9 @@
 
             <!-- Bloc 4 : Astuces & Secrets de jeu (Tableau des quêtes et minerais) -->
             <section class="carte-bloc">
-                <h2>Astuces &amp; Secrets de jeu</h2>
+                <h2 id="titre-astuces">Astuces &amp; Secrets de jeu</h2>
                 <div class="cadre-contenu">
-                    <table class="tableau-hv">
+                    <table class="tableau-hv" id="tableau-astuces">
                         <thead>
                             <tr>
                                 <th>Astuce / Secret</th>
@@ -175,19 +177,4 @@
                     </table>
 
                     <!-- Lien vers la vidéo TikTok de l'astuce -->
-                    <div class="zone-lien-bas">
-                        <a href="https://vt.tiktok.com/ZSGNXGBv9/" target="_blank" class="btn-lien btn-tiktok">
-                            Voir la vidéo TikTok de l'astuce
-                        </a>
-                    </div>
-                </div>
-            </section>
-
-        </div>
-
-    </main>
-
-    <script src="script.js"></script>
-</body>
-</html>
-
+                    <div

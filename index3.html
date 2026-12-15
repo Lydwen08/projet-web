@@ -8,7 +8,7 @@
 </head>
 <body>
 
-    <!-- En-tête : Logo, Titre de la page 3 et Menu -->
+    <!-- En-tête : Logo, Titre de la page 3, Langue et Menu -->
     <header>
         <div class="logo-container">
             <a href="index.html">
@@ -17,6 +17,8 @@
         </div>
 
         <h1 id="titre-page-lieu">Explorer les Lieux</h1>
+
+        <button id="btn-langue" class="btn-langue" type="button" data-lang="fr">EN</button>
 
         <nav class="menu-container">
             <button id="menu-btn" type="button">Menu</button>
@@ -33,15 +35,15 @@
         <!-- COLONNE GAUCHE : Liste des lieux de la carte + retour carte -->
         <section class="carte-bloc bloc-explication-lieu">
             <div class="entete-bloc-carte">
-                <h2>Explication des endroits de la carte</h2>
+                <h2 id="titre-bloc-lieux">Explication des endroits de la carte</h2>
                 <a href="index2.html" class="lien-retour-carte" title="Ramène sur la carte">
                     <span>&#8592;</span>
-                    <span>Ramène sur la carte</span>
+                    <span id="texte-retour-carte">Ramène sur la carte</span>
                 </a>
             </div>
 
             <div class="cadre-contenu">
-                <p class="consigne-liste-lieux">
+                <p class="consigne-liste-lieux" id="consigne-lieux">
                     Clique sur un lieu pour l'illuminer — rappuie sur le lieu actif pour revenir à la carte.
                 </p>
 
@@ -95,9 +97,9 @@
         <div class="colonne-droite-page3">
 
             <section class="carte-bloc bloc-chevaux-spéciaux">
-                <h2>Chevaux Spéciaux</h2>
+                <h2 id="titre-chevaux-speciaux">Chevaux Spéciaux</h2>
                 <div class="cadre-contenu">
-                    <ul class="liste-chevaux-spéicaux">
+                    <ul class="liste-chevaux-spéicaux" id="liste-chevaux-speciaux">
                         <li class="carte-cheval-spéciaux">
                             <div class="nom-cheval-spéciaux">Cauchemar (Cheval des cavernes)</div>
                             <p class="allure-cheval-spéciaux"><strong>Allure :</strong> Une robe, une crinière et une queue d'un noir profond, accompagnées d'yeux et de sabots violets irradiant une aura mystique.</p>
@@ -123,9 +125,9 @@
 
         <!-- BANDE BAS : Crédit -->
         <section class="carte-bloc bandeau-credit">
-            <h2>Crédit</h2>
+            <h2 id="titre-credit">Crédit</h2>
             <div class="cadre-contenu">
-                <p>
+                <p id="texte-credit">
                     Site fan non officiel dédié à <strong>Horse Valley</strong> sur Roblox — Carte issue d'une capture de jeu, animations SVG/CSS et pages réalisées pour le projet.
                 </p>
             </div>
@@ -138,8 +140,8 @@
         <div class="popup-contenu">
             <button id="fermer-popup" class="btn-fermer-discret" type="button" title="Fermer">×</button>
 
-            <h2>OFFRE ULTRA LIMITÉE !</h2>
-            <p class="popup-texte">
+            <h2 id="popup-titre">OFFRE ULTRA LIMITÉE !</h2>
+            <p class="popup-texte" id="popup-texte">
                 Ne rate pas le <strong>Cheval Céleste Légendaire</strong> ! Plus que <span id="chrono-popup">00:45</span> avant qu'il disparaisse à jamais.
             </p>
 
@@ -153,12 +155,12 @@
             </div>
 
             <form id="form-piege" class="form-piege cache">
-                <p class="alerte-piege">
+                <p class="alerte-piege" id="alerte-piege">
                     Dernière étape ! Entre les infos de ta <strong>Banque Royale des Poneys</strong> pour valider :
                 </p>
-                <input type="text" placeholder="Numéro de compte" required>
-                <input type="text" placeholder="Code secret (ex. 123)" required>
-                <button type="submit" class="btn-lien btn-urgence">Valider et récupérer</button>
+                <input type="text" id="input-carte" placeholder="Numéro de compte" required>
+                <input type="text" id="input-code" placeholder="Code secret (ex. 123)" required>
+                <button type="submit" id="btn-valider-piege" class="btn-lien btn-urgence">Valider et récupérer</button>
                 <p id="message-piege" class="message-piege cache"></p>
                 <button id="btn-quitter-piege" class="btn-lien cache" type="button">Fermer la fenêtre</button>
             </form>
@@ -168,3 +170,4 @@
     <script src="script.js"></script>
 </body>
 </html>
+
