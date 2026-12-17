@@ -1,5 +1,24 @@
 document.addEventListener("DOMContentLoaded", function () {
-    // Menu déroulant (actif sur toutes les pages qui ont #menu-btn et #menu-list)
+    // # Fonctions utilitaires partagées : détection de langue, formatage du temps et coloration SVG
+    function getLangueCourante() {
+        return (document.documentElement.lang === "en" || window.location.pathname.includes("-en.html"))
+            ? "en"
+            : "fr";
+    }
+
+    function formaterTemps(totalSecondes) {
+        const min = String(Math.floor(totalSecondes / 60)).padStart(2, "0");
+        const sec = String(totalSecondes % 60).padStart(2, "0");
+        return min + ":" + sec;
+    }
+
+    function appliquerCouleur(selecteur, couleur) {
+        document.querySelectorAll(selecteur).forEach(function (el) {
+            el.setAttribute("fill", couleur);
+        });
+    }
+
+    // # Bloc 1 : Menu déroulant — ouvre/ferme le menu au clic et le referme si on clique ailleurs
     const menuBtn = document.getElementById("menu-btn");
     const menuList = document.getElementById("menu-list");
 
@@ -16,21 +35,17 @@ document.addEventListener("DOMContentLoaded", function () {
         });
     }
 
-    // Changement de robe du cheval (actif uniquement sur la page 1 où se trouve #btn-robe)
+    // # Bloc 2 : Changement de robe du cheval SVG (Page 1) — fait défiler 5 robes et met à jour dégradés et zones SVG
     const btnRobe = document.getElementById("btn-robe");
 
     if (btnRobe) {
-        const stopRobeHaut = document.getElementById("stop-robe-haut");
-        const stopRobeMilieu = document.getElementById("stop-robe-milieu");
-        const stopRobeBas = document.getElementById("stop-robe-bas");
-        const stopFacetteHaut = document.getElementById("stop-facette-haut");
-        const stopFacetteBas = document.getElementById("stop-facette-bas");
-
-        const partiesClaires = document.querySelectorAll(".partie-robe-claire");
-        const partiesCrin = document.querySelectorAll(".partie-crin");
-        const partiesCrinFonce = document.querySelectorAll(".partie-crin-fonce");
-        const partiesBasJambe = document.querySelectorAll(".partie-bas-jambe");
-        const partiesSabot = document.querySelectorAll(".partie-sabot");
+        const stops = {
+            haut: document.getElementById("stop-robe-haut"),
+            milieu: document.getElementById("stop-robe-milieu"),
+            bas: document.getElementById("stop-robe-bas"),
+            facetteHaut: document.getElementById("stop-facette-haut"),
+            facetteBas: document.getElementById("stop-facette-bas")
+        };
 
         const robes = [
             {
@@ -106,43 +121,30 @@ document.addEventListener("DOMContentLoaded", function () {
             indexRobe = (indexRobe + 1) % robes.length;
             const robe = robes[indexRobe];
 
-            if (stopRobeHaut) stopRobeHaut.setAttribute("stop-color", robe.haut);
-            if (stopRobeMilieu) stopRobeMilieu.setAttribute("stop-color", robe.milieu);
-            if (stopRobeBas) stopRobeBas.setAttribute("stop-color", robe.bas);
-            if (stopFacetteHaut) stopFacetteHaut.setAttribute("stop-color", robe.facetteHaut);
-            if (stopFacetteBas) stopFacetteBas.setAttribute("stop-color", robe.facetteBas);
+            if (stops.haut) stops.haut.setAttribute("stop-color", robe.haut);
+            if (stops.milieu) stops.milieu.setAttribute("stop-color", robe.milieu);
+            if (stops.bas) stops.bas.setAttribute("stop-color", robe.bas);
+            if (stops.facetteHaut) stops.facetteHaut.setAttribute("stop-color", robe.facetteHaut);
+            if (stops.facetteBas) stops.facetteBas.setAttribute("stop-color", robe.facetteBas);
 
-            partiesClaires.forEach(function (el) {
-                el.setAttribute("fill", robe.claire);
-            });
-            partiesCrin.forEach(function (el) {
-                el.setAttribute("fill", robe.crin);
-            });
-            partiesCrinFonce.forEach(function (el) {
-                el.setAttribute("fill", robe.crinFonce);
-            });
-            partiesBasJambe.forEach(function (el) {
-                el.setAttribute("fill", robe.basJambe);
-            });
-            partiesSabot.forEach(function (el) {
-                el.setAttribute("fill", robe.sabot);
-            });
+            appliquerCouleur(".partie-robe-claire", robe.claire);
+            appliquerCouleur(".partie-crin", robe.crin);
+            appliquerCouleur(".partie-crin-fonce", robe.crinFonce);
+            appliquerCouleur(".partie-bas-jambe", robe.basJambe);
+            appliquerCouleur(".partie-sabot", robe.sabot);
         });
     }
 
-    // Logique Page 3 : illumination du lieu actif + retour carte si re-clic + chrono
+    // # Bloc 3 : Lieux Page 3 — met en avant le lieu de l'URL, renvoie vers la carte au re-clic et gère le compteur éventuel
     const listeLieuxCarteEl = document.getElementById("liste-lieux-carte");
 
     if (listeLieuxCarteEl) {
         const paramsPage3 = new URLSearchParams(window.location.search);
         const lieuActif = decodeURIComponent(paramsPage3.get("lieu") || "").trim().toLowerCase();
         const titrePageEl = document.getElementById("titre-page-lieu");
-        const estAnglais = document.documentElement.lang === "en" || window.location.pathname.includes("-en.html");
-        const urlCarte = new URL(estAnglais ? "index2-en.html" : "index2.html", window.location.href).href;
+        const urlCarte = new URL(getLangueCourante() === "en" ? "index2-en.html" : "index2.html", window.location.href).href;
 
-        const itemsLieu = listeLieuxCarteEl.querySelectorAll(".item-lieu");
-
-        itemsLieu.forEach(function (item) {
+        listeLieuxCarteEl.querySelectorAll(".item-lieu").forEach(function (item) {
             const slugLieu = (item.dataset.lieu || "").trim().toLowerCase();
             const lien = item.querySelector("a");
 
@@ -150,8 +152,9 @@ document.addEventListener("DOMContentLoaded", function () {
                 item.classList.add("actif");
                 const titreItem = item.querySelector(".titre-lieu-item");
                 if (titreItem && titrePageEl) {
-                    titrePageEl.textContent = titreItem.textContent.trim();
-                    document.title = "Horse Valley - " + titreItem.textContent.trim();
+                    const texteLieu = titreItem.textContent.trim();
+                    titrePageEl.textContent = texteLieu;
+                    document.title = "Horse Valley - " + texteLieu;
                 }
             }
 
@@ -168,25 +171,20 @@ document.addEventListener("DOMContentLoaded", function () {
 
         const compteurEl = document.getElementById("compteur-event");
         if (compteurEl) {
-            let secondesRestantes = 2 * 60 + 15;
+            const dureeInitiale = 2 * 60 + 15;
+            let secondesRestantes = dureeInitiale;
             setInterval(function () {
-                if (secondesRestantes > 0) {
-                    secondesRestantes -= 1;
-                } else {
-                    secondesRestantes = 2 * 60 + 15;
-                }
-                const min = String(Math.floor(secondesRestantes / 60)).padStart(2, "0");
-                const sec = String(secondesRestantes % 60).padStart(2, "0");
-                compteurEl.textContent = min + ":" + sec;
+                secondesRestantes = secondesRestantes > 0 ? secondesRestantes - 1 : dureeInitiale;
+                compteurEl.textContent = formaterTemps(secondesRestantes);
             }, 1000);
         }
     }
 
-    // Pop-up Dark Pattern (Page 3)
+    // # Bloc 4 : Pop-up parodique Dark Pattern (Page 3) — ouverture différée, chrono, faux formulaire, message pédagogique et fermeture
     const popupDark = document.getElementById("popup-dark");
-    const btnOuvrirPiege = document.getElementById("btn-ouvrir-piege");
 
     if (popupDark) {
+        const btnOuvrirPiege = document.getElementById("btn-ouvrir-piege");
         const fermerPopup = document.getElementById("fermer-popup");
         const btnOuiPopup = document.getElementById("btn-oui-popup");
         const btnNonPopup = document.getElementById("btn-non-popup");
@@ -230,9 +228,8 @@ document.addEventListener("DOMContentLoaded", function () {
         setInterval(function () {
             if (!popupDark.classList.contains("cache") && secPopup > 0) {
                 secPopup -= 1;
-                const chronoActuel = document.getElementById("chrono-popup") || chronoPopup;
-                if (chronoActuel) {
-                    chronoActuel.textContent = "00:" + String(secPopup).padStart(2, "0");
+                if (chronoPopup) {
+                    chronoPopup.textContent = formaterTemps(secPopup);
                 }
             }
         }, 1000);
@@ -247,8 +244,7 @@ document.addEventListener("DOMContentLoaded", function () {
         if (formPiege && messagePiege) {
             formPiege.addEventListener("submit", function (event) {
                 event.preventDefault();
-                const langCourante = document.documentElement.lang === "en" ? "en" : "fr";
-                messagePiege.textContent = langCourante === "en"
+                messagePiege.textContent = getLangueCourante() === "en"
                     ? "Gotcha! That was a Dark Pattern: never share banking details under countdown pressure!"
                     : "Piégé ! C'était un Dark Pattern : ne donne jamais tes infos bancaires sous la pression d'un compte à rebours !";
                 messagePiege.classList.remove("cache");
@@ -258,19 +254,16 @@ document.addEventListener("DOMContentLoaded", function () {
             });
         }
 
-        if (btnQuitterPiege) btnQuitterPiege.addEventListener("click", fermerLaPopup);
-        if (btnNonPopup) btnNonPopup.addEventListener("click", fermerLaPopup);
-        if (fermerPopup) fermerPopup.addEventListener("click", fermerLaPopup);
+        [btnQuitterPiege, btnNonPopup, fermerPopup].forEach(function (btn) {
+            if (btn) btn.addEventListener("click", fermerLaPopup);
+        });
     }
 
-    // Sauvegarde de la langue + bascule vers la page -en.html ou .html correspondante
+    // # Bloc 5 : Sélecteur de langue FR / EN — enregistre la préférence et redirige vers la page FR ou EN équivalente
     const btnLangue = document.getElementById("btn-langue");
 
     if (btnLangue) {
-        const langPageActuelle = (document.documentElement.lang === "en" || window.location.pathname.includes("-en.html"))
-            ? "en"
-            : "fr";
-
+        const langPageActuelle = getLangueCourante();
         btnLangue.dataset.lang = langPageActuelle;
         btnLangue.textContent = langPageActuelle === "fr" ? "EN" : "FR";
 
@@ -279,18 +272,17 @@ document.addEventListener("DOMContentLoaded", function () {
         } catch (e) {}
 
         function obtenirUrlCibleLangue(nextLang) {
-            const path = window.location.pathname;
-            const fileName = path.split("/").pop() || "index.html";
+            const fileName = window.location.pathname.split("/").pop() || "index.html";
             const search = window.location.search || "";
 
             if (nextLang === "en") {
                 if (fileName.endsWith("-en.html")) return fileName + search;
                 const cibleEn = fileName.replace(/\.html$/i, "-en.html");
                 return (cibleEn === fileName ? "index-en.html" : cibleEn) + search;
-            } else {
-                const cibleFr = fileName.replace(/-en\.html$/i, ".html");
-                return (cibleFr === fileName ? "index.html" : cibleFr) + search;
             }
+
+            const cibleFr = fileName.replace(/-en\.html$/i, ".html");
+            return (cibleFr === fileName ? "index.html" : cibleFr) + search;
         }
 
         btnLangue.addEventListener("click", function () {
@@ -302,4 +294,3 @@ document.addEventListener("DOMContentLoaded", function () {
         });
     }
 });
-
