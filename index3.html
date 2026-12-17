@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Horse Valley - Lieux, Chevaux Magiques &amp; Événements</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- En-tête : Logo, Titre de la page 3, Langue et Menu -->
+    <header>
+        <div class="logo-container">
+            <a href="index.html">
+                <img src="img/logo.png" alt="Logo Horse Valley" id="logo">
+            </a>
+        </div>
+
+        <h1 id="titre-page-lieu">Explorer les Lieux</h1>
+
+        <button id="btn-langue" class="btn-langue" type="button" data-lang="fr">EN</button>
+
+        <nav class="menu-container">
+            <button id="menu-btn" type="button">Menu</button>
+            <ul id="menu-list" class="cache">
+                <li><a href="index.html">Page 1 (Accueil)</a></li>
+                <li><a href="index2.html">Page 2 (Carte &amp; Races)</a></li>
+                <li><a href="index3.html">Page 3 (Lieux)</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main class="grille-page3">
+
+        <!-- COLONNE GAUCHE : Liste des lieux de la carte + retour carte -->
+        <section class="carte-bloc bloc-explication-lieu">
+            <div class="entete-bloc-carte">
+                <h2 id="titre-bloc-lieux">Explication des endroits de la carte</h2>
+                <a href="index2.html" class="lien-retour-carte" title="Ramène sur la carte">
+                    <span>&#8592;</span>
+                    <span id="texte-retour-carte">Ramène sur la carte</span>
+                </a>
+            </div>
+
+            <div class="cadre-contenu">
+                <p class="consigne-liste-lieux" id="consigne-lieux">
+                    Clique sur un lieu pour l'illuminer — rappuie sur le lieu actif pour revenir à la carte.
+                </p>
+
+                <ul class="liste-lieux-interactifs" id="liste-lieux-carte">
+                    <li class="item-lieu" data-lieu="boutique">
+                        <a href="index3.html?lieu=boutique" class="carte-lieu-item">
+                            <span class="titre-lieu-item">Boutique</span>
+                            <span class="texte-lieu-item">Adopte des animaux, achète des aliments pour tes chevaux et des graines à planter.</span>
+                        </a>
+                    </li>
+
+                    <li class="item-lieu" data-lieu="reproduction">
+                        <a href="index3.html?lieu=reproduction" class="carte-lieu-item">
+                            <span class="titre-lieu-item">Reproduction</span>
+                            <span class="texte-lieu-item">Reproduis tes chevaux, fais-les gagner des générations et augmente leurs capacités.</span>
+                        </a>
+                    </li>
+
+                    <li class="item-lieu" data-lieu="entrainements">
+                        <a href="index3.html?lieu=entrainements" class="carte-lieu-item">
+                            <span class="titre-lieu-item">Zone d'entrainements</span>
+                            <span class="texte-lieu-item">Travaille la force, la vitesse, l'agilité et l'obéissance de tes chevaux.</span>
+                        </a>
+                    </li>
+
+                    <li class="item-lieu" data-lieu="sorciere">
+                        <a href="index3.html?lieu=sorciere" class="carte-lieu-item">
+                            <span class="titre-lieu-item">Sorcière</span>
+                            <span class="texte-lieu-item">Visite la maison de la sorcière et fabrique des talismans pour obtenir des chevaux spéciaux.</span>
+                        </a>
+                    </li>
+
+                    <li class="item-lieu" data-lieu="mine">
+                        <a href="index3.html?lieu=mine" class="carte-lieu-item">
+                            <span class="titre-lieu-item">Mine</span>
+                            <span class="texte-lieu-item">Mine des rochers pour récolter des minerais et des ressources précieuses.</span>
+                        </a>
+                    </li>
+
+                    <li class="item-lieu" data-lieu="course">
+                        <a href="index3.html?lieu=course" class="carte-lieu-item">
+                            <span class="titre-lieu-item">Course</span>
+                            <span class="texte-lieu-item">Défie des adversaires pour tester les capacités de tes chevaux.</span>
+                        </a>
+                    </li>
+                </ul>
+            </div>
+        </section>
+
+        <!-- COLONNE DROITE : Chevaux Spéciaux -->
+        <div class="colonne-droite-page3">
+
+            <section class="carte-bloc bloc-chevaux-spéciaux">
+                <h2 id="titre-chevaux-speciaux">Chevaux Spéciaux</h2>
+                <div class="cadre-contenu">
+                    <ul class="liste-chevaux-speciaux" id="liste-chevaux-speciaux">
+                        <li class="carte-cheval-spéciaux">
+                            <div class="nom-cheval-spéciaux">Cauchemar (Cheval des cavernes)</div>
+                            <p class="allure-cheval-spéciaux"><strong>Allure :</strong> Une robe, une crinière et une queue d'un noir profond, accompagnées d'yeux et de sabots violets irradiant une aura mystique.</p>
+                            <p class="talisman-cheval-spéciaux"><strong>Obtention (Talismans) :</strong> se débloque en fabriquant l' <strong>Attrape-rêves</strong></p>
+                        </li>
+
+                        <li class="carte-cheval-spéciaux">
+                            <div class="nom-cheval-spéciaux">Dryade (Cheval de la forêt)</div>
+                            <p class="allure-cheval-spéciaux"><strong>Allure :</strong>Une robe aux couleurs de la terre, ornée de motifs dorés rappelant les plantes, accompagnée d'une crinière et d'une queue verdoyantes où fleurissent de petites fleurs orangées.</p>
+                            <p class="talisman-cheval-spéciaux"><strong>Obtention (Talismans) :</strong> s'obtient en frabriquant le <strong>Coeur de la forêt</strong></p>
+                        </li>
+
+                        <li class="carte-cheval-spéciaux">
+                            <div class="nom-cheval-spéciaux">Kelpie (Cheval des rivières)</div>
+                            <p class="allure-cheval-spéciaux"><strong>Allure :</strong>Une robe turquoise rappelant les eaux cristallines, une crinière et une queue sombres comme les profondeurs, ornées de plantes aquatiques et de petites fleurs.</p>
+                            <p class="talisman-cheval-spéciaux"><strong>Obtention (Talismans) :</strong> se récupère en fabriquant le <strong>Colier de requin d'eau douce</strong></p>
+                        </li>
+                    </ul>
+                </div>
+            </section>
+
+        </div>
+
+    </main>
+
+    <!-- Pied de page : Crédit et Sources -->
+    <footer class="pied-de-page" id="footer-sources">
+        <section class="carte-bloc bandeau-credit">
+            <h2 id="titre-credit">Crédit &amp; Sources</h2>
+            <div class="cadre-contenu">
+                <p id="texte-credit">Site fan non officiel dédié à <strong>Horse Valley</strong> sur Roblox — Projet scolaire.</p>
+                <p><strong>Images :</strong> cheval low-poly SVG créé pour le projet ; carte et logo issus de captures d'écran de <em>Horse Valley</em> ; aperçus des races via Wikimedia Commons et liens de la page 2.</p>
+                <p><strong>Police :</strong> <em>Fredoka</em> (Google Fonts).</p>
+                <p><strong>Faits et chiffres :</strong> races, activités, lieux, minerais, quêtes, reproduction et talismans issus de <em>Horse Valley</em> sur Roblox.</p>
+            </div>
+        </section>
+    </footer>
+
+    <!-- Pop-up Dark Pattern (Parodie) -->
+    <div id="popup-dark" class="popup-overlay cache">
+        <div class="popup-contenu">
+            <button id="fermer-popup" class="btn-fermer-discret" type="button" title="Fermer">×</button>
+
+            <h2 id="popup-titre">OFFRE ULTRA LIMITÉE !</h2>
+            <p class="popup-texte" id="popup-texte">
+                Ne rate pas le <strong>Cheval Céleste Légendaire</strong> ! Plus que <span id="chrono-popup">00:45</span> avant qu'il disparaisse à jamais.
+            </p>
+
+            <div id="etape-choix" class="popup-actions">
+                <button id="btn-oui-popup" class="btn-lien btn-urgence" type="button">
+                    OUI ! Je veux mon cheval gratuit maintenant !
+                </button>
+                <button id="btn-non-popup" class="lien-culpabilisant" type="button">
+                    Non merci, je préfère garder un cheval tout nul
+                </button>
+            </div>
+
+            <form id="form-piege" class="form-piege cache">
+                <p class="alerte-piege" id="alerte-piege">
+                    Dernière étape ! Entre les infos de ta <strong>Banque Royale des Poneys</strong> pour valider :
+                </p>
+                <input type="text" id="input-carte" placeholder="Numéro de compte" required>
+                <input type="text" id="input-code" placeholder="Code secret (ex. 123)" required>
+                <button type="submit" id="btn-valider-piege" class="btn-lien btn-urgence">Valider et récupérer</button>
+                <p id="message-piege" class="message-piege cache"></p>
+                <button id="btn-quitter-piege" class="btn-lien cache" type="button">Fermer la fenêtre</button>
+            </form>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
+
