@@ -877,3 +877,31 @@ h1 {
     display: none !important;
 }
 
+/* Séparation propre du footer par rapport au contenu principal */
+footer.pied-de-page {
+    display: block;
+    clear: both;
+    position: relative;
+    width: 100%;
+    max-width: 1200px;
+    margin: 32px auto 40px;
+    padding: 0 16px;
+    box-sizing: border-box;
+}
+
+footer.pied-de-page .bandeau-credit {
+    display: block;
+    width: 100%;
+    margin: 0;
+    box-sizing: border-box;
+}
+
+footer.pied-de-page p {
+    margin-bottom: 10px;
+    line-height: 1.5;
+}
+
+footer.pied-de-page p:last-child {
+    margin-bottom: 0;
+}
+
