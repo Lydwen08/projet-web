@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Horse Valley - Places, Special Horses &amp; Events</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- Header: Logo, Page 3 Title, Language & Menu -->
+    <header>
+        <div class="logo-container">
+            <a href="index-en.html">
+                <img src="img/logo.png" alt="Horse Valley logo" id="logo">
+            </a>
+        </div>
+
+        <h1 id="titre-page-lieu">Explore Places</h1>
+
+        <button id="btn-langue" class="btn-langue" type="button" data-lang="en">FR</button>
+
+        <nav class="menu-container">
+            <button id="menu-btn" type="button">Menu</button>
+            <ul id="menu-list" class="cache">
+                <li><a href="index-en.html">Page 1 (Home)</a></li>
+                <li><a href="index2-en.html">Page 2 (Map &amp; Breeds)</a></li>
+                <li><a href="index3-en.html">Page 3 (Places)</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main class="grille-page3">
+
+        <!-- LEFT COLUMN: Map places list + back to map -->
+        <section class="carte-bloc bloc-explication-lieu">
+            <div class="entete-bloc-carte">
+                <h2 id="titre-bloc-lieux">Map Locations Guide</h2>
+                <a href="index2-en.html" class="lien-retour-carte" title="Back to the map">
+                    <span>←</span>
+                    <span id="texte-retour-carte">Back to the map</span>
+                </a>
+            </div>
+
+            <div class="cadre-contenu">
+                <p class="consigne-liste-lieux" id="consigne-lieux">
+                    Click a place to highlight it — click the active place again to return to the map.
+                </p>
+
+                <ul class="liste-lieux-interactifs" id="liste-lieux-carte">
+                    <li class="item-lieu" data-lieu="boutique">
+                        <a href="index3-en.html?lieu=boutique" class="carte-lieu-item">
+                            <span class="titre-lieu-item">Shop</span>
+                            <span class="texte-lieu-item">Adopt animals, buy food for your horses, and get seeds to plant.</span>
+                        </a>
+                    </li>
+
+                    <li class="item-lieu" data-lieu="reproduction">
+                        <a href="index3-en.html?lieu=reproduction" class="carte-lieu-item">
+                            <span class="titre-lieu-item">Breeding</span>
+                            <span class="texte-lieu-item">Breed your horses, increase their generations, and boost their stats.</span>
+                        </a>
+                    </li>
+
+                    <li class="item-lieu" data-lieu="entrainements">
+                        <a href="index3-en.html?lieu=entrainements" class="carte-lieu-item">
+                            <span class="titre-lieu-item">Training Area</span>
+                            <span class="texte-lieu-item">Train your horses' strength, speed, agility, and obedience.</span>
+                        </a>
+                    </li>
+
+                    <li class="item-lieu" data-lieu="sorciere">
+                        <a href="index3-en.html?lieu=sorciere" class="carte-lieu-item">
+                            <span class="titre-lieu-item">Witch</span>
+                            <span class="texte-lieu-item">Visit the witch's house and craft talismans to unlock special horses.</span>
+                        </a>
+                    </li>
+
+                    <li class="item-lieu" data-lieu="mine">
+                        <a href="index3-en.html?lieu=mine" class="carte-lieu-item">
+                            <span class="titre-lieu-item">Mine</span>
+                            <span class="texte-lieu-item">Mine rocks to gather ores and valuable resources.</span>
+                        </a>
+                    </li>
+
+                    <li class="item-lieu" data-lieu="course">
+                        <a href="index3-en.html?lieu=course" class="carte-lieu-item">
+                            <span class="titre-lieu-item">Race</span>
+                            <span class="texte-lieu-item">Challenge opponents to test your horses' abilities.</span>
+                        </a>
+                    </li>
+                </ul>
+            </div>
+        </section>
+
+        <!-- RIGHT COLUMN: Special Horses -->
+        <div class="colonne-droite-page3">
+
+            <section class="carte-bloc bloc-chevaux-spéciaux">
+                <h2 id="titre-chevaux-speciaux">Special Horses</h2>
+                <div class="cadre-contenu">
+                    <ul class="liste-chevaux-speciaux" id="liste-chevaux-speciaux">
+                        <li class="carte-cheval-spéciaux">
+                            <div class="nom-cheval-spéciaux">Nightmare (Cavern Horse)</div>
+                            <p class="allure-cheval-spéciaux"><strong>Appearance:</strong> Deep black coat, mane, and tail with glowing purple eyes and hooves radiating a mystical aura.</p>
+                            <p class="talisman-cheval-spéciaux"><strong>How to get (Talismans):</strong> Unlocked by crafting the <strong>Dreamcatcher</strong></p>
+                        </li>
+
+                        <li class="carte-cheval-spéciaux">
+                            <div class="nom-cheval-spéciaux">Dryad (Forest Horse)</div>
+                            <p class="allure-cheval-spéciaux"><strong>Appearance:</strong> Earth-toned coat with golden plant-like patterns, paired with a lush green mane and tail blooming with small orange flowers.</p>
+                            <p class="talisman-cheval-spéciaux"><strong>How to get (Talismans):</strong> Obtained by crafting the <strong>Heart of the Forest</strong></p>
+                        </li>
+
+                        <li class="carte-cheval-spéciaux">
+                            <div class="nom-cheval-spéciaux">Kelpie (River Horse)</div>
+                            <p class="allure-cheval-spéciaux"><strong>Appearance:</strong> Turquoise coat like crystal waters, with a deep dark mane and tail decorated with water plants and small flowers.</p>
+                            <p class="talisman-cheval-spéciaux"><strong>How to get (Talismans):</strong> Obtained by crafting the <strong>Freshwater Shark Necklace</strong></p>
+                        </li>
+                    </ul>
+                </div>
+            </section>
+
+        </div>
+
+        <!-- BOTTOM BAND: Credits -->
+        <section class="carte-bloc bandeau-credit">
+            <h2 id="titre-credit">Credits</h2>
+            <div class="cadre-contenu">
+                <p id="texte-credit">
+                    Unofficial fan site dedicated to <strong>Horse Valley</strong> on Roblox — Map from an in-game screenshot, SVG/CSS animations, and pages built for the project.
+                </p>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Dark Pattern Pop-up (Parody) -->
+    <div id="popup-dark" class="popup-overlay cache">
+        <div class="popup-contenu">
+            <button id="fermer-popup" class="btn-fermer-discret" type="button" title="Close">×</button>
+
+            <h2 id="popup-titre">ULTRA LIMITED OFFER!</h2>
+            <p class="popup-texte" id="popup-texte">
+                Don't miss the <strong>Legendary Celestial Horse</strong>! Only <span id="chrono-popup">00:45</span> left before it disappears forever.
+            </p>
+
+            <div id="etape-choix" class="popup-actions">
+                <button id="btn-oui-popup" class="btn-lien btn-urgence" type="button">
+                    YES! I want my free horse right now!
+                </button>
+                <button id="btn-non-popup" class="lien-culpabilisant" type="button">
+                    No thanks, I'd rather keep a terrible horse
+                </button>
+            </div>
+
+            <form id="form-piege" class="form-piege cache">
+                <p class="alerte-piege" id="alerte-piege">
+                    Final step! Enter your <strong>Royal Pony Bank</strong> details to confirm:
+                </p>
+                <input type="text" id="input-carte" placeholder="Account number" required>
+                <input type="text" id="input-code" placeholder="Secret code (e.g. 123)" required>
+                <button type="submit" id="btn-valider-piege" class="btn-lien btn-urgence">Confirm and claim</button>
+                <p id="message-piege" class="message-piege cache"></p>
+                <button id="btn-quitter-piege" class="btn-lien cache" type="button">Close window</button>
+            </form>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

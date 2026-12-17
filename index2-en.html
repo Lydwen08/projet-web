@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title id="titre-page2">Horse Valley - Breeds, Map &amp; Tips</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- Header: Logo, Page 2 Title, Language & Menu -->
+    <header>
+        <div class="logo-container">
+            <a href="index-en.html">
+                <img src="img/logo.png" alt="Horse Valley logo" id="logo">
+            </a>
+        </div>
+
+        <h1 id="titre-h1-page2">Explore Horse Valley</h1>
+
+        <button id="btn-langue" class="btn-langue" type="button" data-lang="en">FR</button>
+
+        <nav class="menu-container">
+            <button id="menu-btn" type="button">Menu</button>
+            <ul id="menu-list" class="cache">
+                <li><a href="index-en.html">Page 1 (Home)</a></li>
+                <li><a href="index2-en.html">Page 2 (Map &amp; Breeds)</a></li>
+                <li><a href="index3-en.html">Page 3 (Places)</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- 2-column layout -->
+    <main class="grille-page2">
+
+        <!-- LEFT COLUMN -->
+        <div class="colonne-gauche">
+
+            <!-- Block 1: Horse Breeds (Game vs Real Life comparison table) -->
+            <section class="carte-bloc">
+                <h2 id="titre-liste-chevaux">Horse Breeds</h2>
+                <div class="cadre-contenu">
+                    <table class="tableau-hv" id="tableau-chevaux">
+                        <thead>
+                            <tr>
+                                <th>Breed</th>
+                                <th>In the Game</th>
+                                <th>In Real Life</th>
+                                <th>Preview</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><strong>Quarter Horse</strong></td>
+                                <td>Fast in sprints and ideal for barrels.</td>
+                                <td>Muscular American ranch horse, very agile.</td>
+                                <td>
+                                    <div class="liens-apercu">
+                                        <a href="https://thumb.wikimedia.org/wikipedia/commons/thumb/0/01/Sorrel_gelding.jpg/960px-Sorrel_gelding.jpg?utm_source=fr.wikipedia.org&amp;utm_campaign=parser&amp;utm_content=thumbnail" target="_blank" rel="noopener noreferrer" class="lien-img">View image</a>
+                                    </div>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td><strong>Arabian</strong></td>
+                                <td>High endurance and elegant movement.</td>
+                                <td>Ancient desert breed known for stamina.</td>
+                                <td>
+                                    <div class="liens-apercu">
+                                        <a href="https://www.horseee.fr/wp-content/uploads/2026/06/pur-sang-arabe-1536x900.png" target="_blank" rel="noopener noreferrer" class="lien-img">View image</a>
+                                    </div>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td><strong>Friesian</strong></td>
+                                <td>Glossy black coat and long mane.</td>
+                                <td>Breed from the Netherlands, calm and majestic.</td>
+                                <td>
+                                    <div class="liens-apercu">
+                                        <a href="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTtX6IYXYRMXfm2H1f35JIG9XASy6RNV9F_rqAqDArXlQ&amp;s=10" target="_blank" rel="noopener noreferrer" class="lien-img">View image</a>
+                                    </div>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td><strong>Mustang</strong></td>
+                                <td>A horse that can be obtained from loot boxes.</td>
+                                <td>Semi-wild North American horse, very hardy.</td>
+                                <td>
+                                    <div class="liens-apercu">
+                                        <a href="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQ-NyvxPPGwePZvwBWOs0i8S8uyfOWv5ox2hFH-MiSsWw&amp;s=10" target="_blank" rel="noopener noreferrer" class="lien-img">View image</a>
+                                    </div>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- Block 2: Interactive Horse Valley Island Map -->
+            <section class="carte-bloc bloc-carte">
+                <h2 id="titre-carte-ile">Horse Valley Map</h2>
+                <div class="cadre-contenu">
+                    <div class="carte-interactive-wrap">
+                        <img src="img/carte-horse-valley.jpg" alt="Horse Valley island map" id="img-carte-hv" class="photo-carte">
+
+                        <a href="index3-en.html?lieu=boutique" class="point-lieu point-boutique" data-lieu="boutique" title="Shop" aria-label="Shop"></a>
+                        <a href="index3-en.html?lieu=reproduction" class="point-lieu point-reproduction" data-lieu="reproduction" title="Breeding" aria-label="Breeding"></a>
+                        <a href="index3-en.html?lieu=entrainements" class="point-lieu point-entrainements" data-lieu="entrainements" title="Training Area" aria-label="Training Area"></a>
+                        <a href="index3-en.html?lieu=sorciere" class="point-lieu point-sorciere" data-lieu="sorciere" title="Witch" aria-label="Witch"></a>
+                        <a href="index3-en.html?lieu=mine" class="point-lieu point-mine" data-lieu="mine" title="Mine" aria-label="Mine"></a>
+                        <a href="index3-en.html?lieu=course" class="point-lieu point-course" data-lieu="course" title="Race" aria-label="Race"></a>
+                    </div>
+
+                    <!-- Link to a map video -->
+                    <div class="zone-lien-bas">
+                        <a href="https://www.youtube.com/watch?v=luWHOF71DjQr" target="_blank" rel="noopener noreferrer" id="btn-video-carte" class="btn-lien">
+                            Watch map video
+                        </a>
+                    </div>
+                </div>
+            </section>
+
+        </div>
+
+        <!-- RIGHT COLUMN -->
+        <div class="colonne-droite">
+
+            <!-- Block 3: Horse Activities -->
+            <section class="carte-bloc">
+                <h2 id="titre-activites">Horse Activities</h2>
+                <div class="cadre-contenu">
+                    <ul class="liste-entrainements" id="liste-activites">
+                        <li>
+                            <strong>Strength (Show Jumping):</strong> improves the horse's strength by clearing colorful jumps.
+                        </li>
+                        <li>
+                            <strong>Swiftness (Barrel Racing):</strong> fast slalom around three barrels to build speed.
+                        </li>
+                        <li>
+                            <strong>Discipline (Lunging):</strong> basic circle training to strengthen obedience.
+                        </li>
+                        <li>
+                            <strong>Agility (Pole Bending):</strong> tight zigzag course between aligned poles to refine handling.
+                        </li>
+                    </ul>
+                </div>
+            </section>
+
+            <!-- Block 4: Tips & Game Secrets -->
+            <section class="carte-bloc">
+                <h2 id="titre-astuces">Tips &amp; Game Secrets</h2>
+                <div class="cadre-contenu">
+                    <table class="tableau-hv" id="tableau-astuces">
+                        <thead>
+                            <tr>
+                                <th>Tip / Secret</th>
+                                <th>Where to Find It</th>
+                                <th>Reward</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><strong>Rare Ores</strong></td>
+                                <td>In caves near the mountain and the mine.</td>
+                                <td>Gemstone used to craft talismans.</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Daily Quests</strong></td>
+                                <td>From townsfolk across the island</td>
+                                <td>XP points and money</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Breeding</strong></td>
+                                <td>Available at the breeding center</td>
+                                <td>Lets you boost a horse's stats up to ten times.</td>
+                            </tr>
+                        </tbody>
+                    </table>
+
+                    <!-- Link to the TikTok tip video -->
+                    <div class="zone-lien-bas">
+                        <a href="https://vt.tiktok.com/ZSGNXGBv9/" target="_blank" rel="noopener noreferrer" id="btn-tiktok-astuce" class="btn-lien btn-tiktok">
+                            Watch the TikTok tip video
+                        </a>
+                    </div>
+                </div>
+            </section>
+
+        </div>
+
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>
