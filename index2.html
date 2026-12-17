@@ -95,7 +95,7 @@
                 </div>
             </section>
 
-            <!-- Bloc 2 : Carte interactive de l'île de Horse Valley -->
+            <!-- Bloc 2 : Carte interactive de l'île de Horse Valley + Vidéo de la carte -->
             <section class="carte-bloc bloc-carte">
                 <h2 id="titre-carte-ile">Carte de Horse Valley</h2>
                 <div class="cadre-contenu">
@@ -110,11 +110,17 @@
                         <a href="index3.html?lieu=course" class="point-lieu point-course" data-lieu="course" title="Course" aria-label="Course"></a>
                     </div>
 
-                    <!-- Lien vers une vidéo de la carte -->
+                    <!-- Vidéo YouTube intégrée de la carte -->
                     <div class="zone-lien-bas">
-                        <a href="https://www.youtube.com/watch?v=luWHOF71DjQr" target="_blank" rel="noopener noreferrer" id="btn-video-carte" class="btn-lien">
-                            Voir la vidéo de la carte
-                        </a>
+                        <div class="cadre-video-yt">
+                           <iframe
+                                src="https://www.youtube.com/embed/luWHOF71DjQ"
+                                title="NEW Horse Valley Map Tour! sur YouTube"
+                                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                                referrerpolicy="strict-origin-when-cross-origin"
+                                allowfullscreen>
+                            </iframe>
+                        </div>
                     </div>
                 </div>
             </section>
@@ -191,16 +197,15 @@
 
     <!-- Pied de page : Crédit et Sources -->
     <footer class="pied-de-page" id="footer-sources">
-<section class="carte-bloc bandeau-credit">
-    <h2>Crédit &amp; Sources</h2>
-    <div class="cadre-contenu">
-        <p>Site fan non officiel dédié à <strong>Horse Valley</strong> sur Roblox — Projet scolaire.</p>
-        <p><strong>Images :</strong> cheval low-poly SVG créé pour le projet ; carte et logo issus de captures d'écran de <em>Horse Valley</em> ; aperçus des races via Wikimedia Commons et liens de la page 2.</p>
-        <p><strong>Police :</strong> <em>Fredoka</em> (Google Fonts).</p>
-        <p><strong>Faits et chiffres :</strong> races, activités, lieux, minerais, quêtes, reproduction et talismans issus de <em>Horse Valley</em> sur Roblox.</p>
-    </div>
-</section>
-
+        <section class="carte-bloc bandeau-credit">
+            <h2 id="titre-credit">Crédit &amp; Sources</h2>
+            <div class="cadre-contenu">
+                <p id="texte-credit">Site fan non officiel dédié à <strong>Horse Valley</strong> sur Roblox — Projet scolaire.</p>
+                <p><strong>Images :</strong> cheval low-poly SVG créé pour le projet ; carte et logo issus de captures d'écran de <em>Horse Valley</em> ; aperçus des races via Wikimedia Commons et liens de la page 2.</p>
+                <p><strong>Police :</strong> <em>Fredoka</em> (Google Fonts).</p>
+                <p><strong>Faits et chiffres :</strong> races, activités, lieux, minerais, quêtes, reproduction et talismans issus de <em>Horse Valley</em> sur Roblox.</p>
+            </div>
+        </section>
     </footer>
 
     <script src="script.js"></script>

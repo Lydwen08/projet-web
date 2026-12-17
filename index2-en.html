@@ -95,7 +95,7 @@
                 </div>
             </section>
 
-            <!-- Block 2: Interactive Horse Valley Island Map -->
+            <!-- Block 2: Interactive Horse Valley Island Map + Map Video -->
             <section class="carte-bloc bloc-carte">
                 <h2 id="titre-carte-ile">Horse Valley Map</h2>
                 <div class="cadre-contenu">
@@ -110,11 +110,16 @@
                         <a href="index3-en.html?lieu=course" class="point-lieu point-course" data-lieu="course" title="Race" aria-label="Race"></a>
                     </div>
 
-                    <!-- Link to a map video -->
+                    <!-- Embedded YouTube map video -->
                     <div class="zone-lien-bas">
-                        <a href="https://www.youtube.com/watch?v=luWHOF71DjQr" target="_blank" rel="noopener noreferrer" id="btn-video-carte" class="btn-lien">
-                            Watch map video
-                        </a>
+                        <div class="cadre-video-yt">
+                            <iframe
+                                src="https://www.youtube.com/embed/ID_VIDEO_CARTE"
+                                title="Horse Valley map video on YouTube"
+                                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                                allowfullscreen>
+                            </iframe>
+                        </div>
                     </div>
                 </div>
             </section>
@@ -191,21 +196,17 @@
 
     <!-- Footer: Credits and Sources -->
     <footer class="pied-de-page" id="footer-sources">
-<section class="carte-bloc bandeau-credit">
-    <h2>Credits &amp; Sources</h2>
-    <div class="cadre-contenu">
-        <p>Unofficial fan site dedicated to <strong>Horse Valley</strong> on Roblox — School project.</p>
-        <p><strong>Images:</strong> low-poly SVG horse created for the project; map and logo from in-game screenshots of <em>Horse Valley</em>; breed previews via Wikimedia Commons and Page 2 links.</p>
-        <p><strong>Font:</strong> <em>Fredoka</em> (Google Fonts).</p>
-        <p><strong>Facts and figures:</strong> breeds, activities, locations, ores, quests, breeding, and talismans from <em>Horse Valley</em> on Roblox.</p>
-    </div>
-</section>
-
+        <section class="carte-bloc bandeau-credit">
+            <h2 id="titre-credit">Credits &amp; Sources</h2>
+            <div class="cadre-contenu">
+                <p id="texte-credit">Unofficial fan site dedicated to <strong>Horse Valley</strong> on Roblox — School project.</p>
+                <p><strong>Images:</strong> low-poly SVG horse created for the project; map and logo from in-game screenshots of <em>Horse Valley</em>; breed previews via Wikimedia Commons and Page 2 links.</p>
+                <p><strong>Font:</strong> <em>Fredoka</em> (Google Fonts).</p>
+                <p><strong>Facts and figures:</strong> breeds, activities, locations, ores, quests, breeding, and talismans from <em>Horse Valley</em> on Roblox.</p>
+            </div>
+        </section>
     </footer>
 
     <script src="script.js"></script>
 </body>
 </html>
-
-
-
