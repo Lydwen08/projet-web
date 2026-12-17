@@ -1,14 +1,12 @@
-/* Police ludique et arrondie depuis Google Fonts */
+/* # Police et base : charge la police Fredoka et définit le reset, le fond dégradé et la mise en page globale */
 @import url('https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600;700&display=swap');
 
-/* Réinitialisation des marges */
 * {
     box-sizing: border-box;
     margin: 0;
     padding: 0;
 }
 
-/* Fond coloré et jovial de la page */
 body {
     font-family: 'Fredoka', sans-serif;
     background: linear-gradient(180deg, #a8e6cf 0%, #dcedc1 100%);
@@ -17,7 +15,7 @@ body {
     padding: 20px;
 }
 
-/* --- EN-TÊTE --- */
+/* # En-tête : dispose le logo, le titre principal, le bouton de langue et le menu déroulant */
 header {
     display: flex;
     justify-content: space-between;
@@ -134,11 +132,7 @@ h1 {
     background-color: #ffeaa7;
 }
 
-.cache {
-    display: none;
-}
-
-/* --- ZONE CENTRALE (PAGE 1) --- */
+/* # Zone Page 1 : centre le bouton de changement de robe et le cadre du cheval SVG */
 .zone-cheval {
     display: flex;
     justify-content: center;
@@ -186,7 +180,7 @@ h1 {
     height: auto;
 }
 
-/* --- ANIMATION DU GALOP AVEC PIVOTS EXACTS --- */
+/* # Animation du galop SVG : définit les pivots et keyframes du corps, des jambes, de la tête et de la queue */
 #cheval-corps-complet {
     animation: rebond-corps 0.6s infinite ease-in-out;
 }
@@ -284,7 +278,7 @@ h1 {
     }
 }
 
-/* --- BLOCS PARTAGÉS (PAGE 2 & PAGE 3) --- */
+/* # Cartes et boutons partagés : style commun des blocs, cadres intérieurs et boutons d'action */
 .carte-bloc {
     background-color: #ffffff;
     border: 4px solid #70a1ff;
@@ -342,7 +336,7 @@ h1 {
     box-shadow: 0 1px 0 #2ed573;
 }
 
-/* --- PAGE 2 : GRILLE 2 COLONNES, TABLEAUX ET CARTE --- */
+/* # Page 2 : organise les deux colonnes, les tableaux, la carte interactive et ses points cliquables */
 .grille-page2 {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -391,53 +385,6 @@ h1 {
 
 .bloc-carte {
     text-align: center;
-}
-
-.sous-titre-carte {
-    font-size: 0.95rem;
-    margin-bottom: 12px;
-    color: #57606f;
-}
-
-#carte-ile-svg {
-    width: 100%;
-    max-width: 440px;
-    height: auto;
-    border-radius: 16px;
-    display: block;
-    margin: 0 auto 14px;
-}
-
-.point-carte {
-    cursor: pointer;
-    transition: opacity 0.15s;
-}
-
-.point-carte:hover {
-    opacity: 0.8;
-}
-
-.liens-lieux-carte {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: center;
-    gap: 8px;
-    margin-bottom: 14px;
-}
-
-.badge-lieu {
-    text-decoration: none;
-    background-color: #fff275;
-    border: 2px solid #f7b731;
-    border-radius: 12px;
-    padding: 4px 12px;
-    font-size: 0.9rem;
-    font-weight: 600;
-    color: #3b2f2f;
-}
-
-.badge-lieu:hover {
-    background-color: #ffeaa7;
 }
 
 .liste-entrainements {
@@ -501,13 +448,28 @@ h1 {
 .point-mine { top: 47.5%; left: 71.5%; }
 .point-course { top: 71%; left: 49%; }
 
+/* # Lecteur YouTube Page 2 : maintient un format 16/9 responsive dans le bloc de la carte */
+.cadre-video-yt {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    overflow: hidden;
+    border-radius: 10px;
+}
+
+.cadre-video-yt iframe {
+    width: 100%;
+    height: 100%;
+    border: 0;
+}
+
 @media (max-width: 900px) {
     .grille-page2 {
         grid-template-columns: 1fr;
     }
 }
 
-/* --- PAGE 3 : LIEUX, CHEVAUX MAGIQUES & ÉVÉNEMENT --- */
+/* # Page 3 : structure la grille des lieux, l'état actif et les cartes des chevaux spéciaux */
 .grille-page3 {
     display: grid;
     grid-template-columns: 1.15fr 1fr;
@@ -611,7 +573,6 @@ h1 {
     color: #4b5563;
 }
 
-/* Lieu illuminé via ?lieu=... */
 .item-lieu.actif .carte-lieu-item {
     background-color: #fff275;
     border-color: #f7b731;
@@ -630,9 +591,8 @@ h1 {
     color: #d94e4e;
 }
 
-/* 3 chevaux magiques / spéciaux : nom, allure & talismans */
 .liste-chevaux-magiques,
-.liste-chevaux-spéicaux {
+.liste-chevaux-spéciaux {
     list-style: none;
     padding: 0;
     margin: 0;
@@ -683,27 +643,6 @@ h1 {
     color: #4b5563;
 }
 
-/* Événement spécial */
-.bloc-evenement-special .cadre-contenu {
-    background-color: #fff5f5;
-    border: 3px dashed #ff8b94;
-}
-
-.texte-pression {
-    line-height: 1.5;
-}
-
-.chrono-pression {
-    display: inline-block;
-    background-color: #ffeaa7;
-    border: 2px solid #ff8b94;
-    border-radius: 12px;
-    padding: 6px 12px;
-    font-weight: 700;
-    color: #d94e4e;
-    margin: 12px 0 14px;
-}
-
 .btn-urgence {
     background-color: #ff6b81;
     color: #ffffff;
@@ -737,13 +676,6 @@ h1 {
     }
 }
 
-.dark-pattern-actions {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 10px;
-}
-
 .lien-culpabilisant {
     background: none;
     border: none;
@@ -759,7 +691,7 @@ h1 {
     color: #6b7280;
 }
 
-/* --- POP-UP DARK PATTERN --- */
+/* # Pop-up Dark Pattern : affiche l'overlay, la boîte d'alerte, le formulaire piège et le masquage .cache */
 .popup-overlay {
     position: fixed;
     top: 0;
@@ -872,12 +804,11 @@ h1 {
     background-color: #82b1ff;
 }
 
-/* Garantit que .cache masque toujours la pop-up et le formulaire */
 .cache {
     display: none !important;
 }
 
-/* Séparation propre du footer par rapport au contenu principal */
+/* # Pied de page : sépare proprement le bloc crédits et sources sous le contenu principal */
 footer.pied-de-page {
     display: block;
     clear: both;
@@ -886,14 +817,12 @@ footer.pied-de-page {
     max-width: 1200px;
     margin: 32px auto 40px;
     padding: 0 16px;
-    box-sizing: border-box;
 }
 
 footer.pied-de-page .bandeau-credit {
     display: block;
     width: 100%;
     margin: 0;
-    box-sizing: border-box;
 }
 
 footer.pied-de-page p {
@@ -904,18 +833,3 @@ footer.pied-de-page p {
 footer.pied-de-page p:last-child {
     margin-bottom: 0;
 }
-
-.cadre-video-yt {
-    position: relative;
-    width: 100%;
-    aspect-ratio: 16 / 9;
-    overflow: hidden;
-    border-radius: 10px;
-}
-
-.cadre-video-yt iframe {
-    width: 100%;
-    height: 100%;
-    border: 0;
-}
-
